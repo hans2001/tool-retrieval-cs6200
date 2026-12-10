@@ -3,7 +3,7 @@
 CS6200 Information Retrieval, Northeastern University, Fall 2026. Final project of Chak Sing Ho.
 
 **Start here: [`report.pdf`](report.pdf)** (same text as [`REPORT.md`](REPORT.md)). Sections 1–8 are the
-7-page body; Figures 1–4 and Appendices A–D come after it.
+7-page body (11 pages with Figures 1–4); Appendices A–D follow (19 pages in total).
 
 ## The project in four lines
 
@@ -24,7 +24,7 @@ CS6200 Information Retrieval, Northeastern University, Fall 2026. Final project 
 | What the task is and why it matters | §1 | |
 | What the queries look like (text, length, types) | §2.1, Appendices A, B | `data/queries.tsv`, `heldout/data/queries.tsv`, `heldout/data/queries_raw.tsv` |
 | What a relevant result is, and how many there are | §1, §2.2 | see "Which label file is the real one" below |
-| Narratives with relevant and non-relevant examples | Appendix D (all 75 requests) | `results/appendix_examples.md` |
+| Narratives with relevant and non-relevant examples | Appendix D (10 sample requests) | all 75 requests: `results/appendix_examples.md` |
 | How results are organized (a short ranked list per request) | §1, §3 | `runs/`, `heldout/runs/` |
 | Metrics and significance testing | §3 | `src/evaluate.py`, `src/significance.py` |
 | Systems and implementation | §3 | `src/` (development), `heldout/src/` (held-out copies) |

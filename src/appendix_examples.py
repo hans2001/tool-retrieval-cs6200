@@ -6,7 +6,9 @@ Picks, per request: one needed tool per ability (up to 3), one partial tool, and
 BM25 tools judged not relevant (the instructive negatives: retrieved but useless). All labels are the
 final label sets used in the report (dev: data/qrels_draft.tsv; held-out: final rule, see appendix_table.py).
 
-Usage: python src/appendix_examples.py   -> results/appendix_examples.md
+The report prints only SAMPLE (10 representative requests); all 75 are in results/appendix_examples.md.
+
+Usage: python src/appendix_examples.py   -> results/appendix_examples.md (all 75), results/appendix_examples_sample.md (report Appendix D)
 """
 import csv
 import json
@@ -19,8 +21,11 @@ sys.path.insert(0, str(ROOT / "src"))
 from appendix_table import heldout_labels  # noqa: E402
 from evaluate import load_qrels, load_queries, load_run  # noqa: E402
 
-# pairs in Hans's blind human-label sample are never shown, so this appendix cannot leak their labels
-HIDE_PAIRS = {tuple(l.split("\t")[1:3]) for l in (ROOT / "heldout" / "data" / "human_key.tsv").read_text(encoding="utf-8").splitlines() if l.strip()}
+# Until the blind human labelling was finished (2026-12-09), pairs in its sample were hidden here to avoid leaking
+# labels. It is finished, so nothing is hidden now.
+HIDE_PAIRS = set()
+# single / multi / vague development requests, and held-out requests with 0, 1, 2, 3 and 5 abilities
+SAMPLE = ["Q01", "Q03", "Q07", "Q22", "Q23", "H01", "H12", "H29", "H33", "H46"]
 HIDE = set()
 TOOLS = {d["id"]: d for d in map(json.loads, (ROOT / "data" / "corpus.jsonl").open(encoding="utf-8"))}
 
@@ -75,13 +80,14 @@ def dev_narratives():
 
 
 def main():
-    out = []
+    out, blocks = [], {}
     queries, qrels, narr = load_queries(), load_qrels(ROOT / "data" / "qrels_draft.tsv"), dev_narratives()
     bm = load_run(ROOT / "runs" / "bm25_base.tsv")
     out.append("### D.1 Development requests (25)\n")
     for q, v in queries.items():
         caps = ABIL.get(q, "; ".join(v["caps"]))
-        out.append(block(q, f"({v['type']}) {v['text']}", caps, narr.get(q, "-"), qrels[q], bm.get(q, [])) + "\n")
+        blocks[q] = block(q, f"({v['type']}) {v['text']}", caps, narr.get(q, "-"), qrels[q], bm.get(q, [])) + "\n"
+        out.append(blocks[q])
     judged, _ = heldout_labels()
     raw = list(csv.DictReader((ROOT / "heldout" / "data" / "queries_raw.tsv").open(encoding="utf-8"), delimiter="\t"))
     hbm = load_run(ROOT / "heldout" / "runs" / "bm25_base.tsv")
@@ -89,10 +95,14 @@ def main():
     for r in raw:
         n = int(r["n_abilities"])
         abil = r["abilities"] if n else "none (NO-TOOL CHECK)"
-        out.append(block(r["hid"], f"({n} abilities) {r['text']}", abil, r["narrative"], judged.get(r["hid"], {}),
-                         hbm.get(r["hid"], [])) + "\n")
+        blocks[r["hid"]] = block(r["hid"], f"({n} abilities) {r['text']}", abil, r["narrative"], judged.get(r["hid"], {}),
+                                 hbm.get(r["hid"], [])) + "\n"
+        out.append(blocks[r["hid"]])
     (ROOT / "results" / "appendix_examples.md").write_text("\n".join(out), encoding="utf-8")
-    print("wrote results/appendix_examples.md", len(out) - 2, "requests")
+    sample = ["### D.1 Development requests (5 of 25)\n"] + [blocks[q] for q in SAMPLE if q.startswith("Q")] \
+        + ["### D.2 Held-out requests (5 of 50)\n"] + [blocks[q] for q in SAMPLE if q.startswith("H")]
+    (ROOT / "results" / "appendix_examples_sample.md").write_text("\n".join(sample), encoding="utf-8")
+    print("wrote results/appendix_examples.md", len(out) - 2, "requests; appendix_examples_sample.md", len(SAMPLE))
 
 
 if __name__ == "__main__":

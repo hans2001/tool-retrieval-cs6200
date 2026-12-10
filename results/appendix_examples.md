@@ -180,8 +180,8 @@
 *Abilities:* none (NO-TOOL CHECK)  
 *Narrative:* Needs posting to X/Twitter; no listed server publishes to X. Slack, Discord, Telegram and web scrapers are not relevant, so nothing in the catalogue fits.  
 *Needed (2):* none (no tool in the catalogue can serve it)  
-*Partial (1):* GOAT: `Read and post casts on Farcaster` ("Enables reading and posting casts on the Farcaster platform.")  
-*Not relevant (0), ranked high by BM25:* DevHub: `create_blog_post` ("Creates a new blog post. The content should be in HTML format and…"); Gitee: `create_release` ("Create a release for a repository")
+*Partial (1):* Graphlit: `Twitter/X` ("Sends notifications to Twitter/X.")  
+*Not relevant (0), ranked high by BM25:* DevHub: `create_blog_post` ("Creates a new blog post. The content should be in HTML format and…"); Graphlit: `Twitter/X` ("Connects to Twitter/X to ingest tweets and media.")
 
 **H02** (0 abilities) Can you order me a large pepperoni pizza from Domino's to be delivered at 7pm tonight?  
 *Abilities:* none (NO-TOOL CHECK)  
@@ -232,7 +232,7 @@
 *Abilities:* none (NO-TOOL CHECK)  
 *Narrative:* Needs CDN or edge-cache administration such as Cloudflare; none of the servers manage a CDN. Monitoring and hosting tools are only loosely related.  
 *Needed (2):* none (no tool in the catalogue can serve it)  
-*Not relevant (0), ranked high by BM25:* Tinybird: `llms-tinybird-docs` ("Contains the whole Tinybird product documentation, so you can use it…"); Grafana: `find_slow_requests` ("Finds slow requests from the relevant tempo datasources")
+*Not relevant (0), ranked high by BM25:* ScreenshotOne: `render-website-screenshot` ("Render a screenshot of a website and returns it as an image."); Tinybird: `llms-tinybird-docs` ("Contains the whole Tinybird product documentation, so you can use it…")
 
 **H10** (0 abilities) Trigger the Jenkins nightly-build job for the payments service and tell me when it finishes green.  
 *Abilities:* none (NO-TOOL CHECK)  
@@ -251,9 +251,9 @@
 **H12** (1 abilities) What time is it in Hong Kong when it's 3pm Friday in New York? I need to tell my manager.  
 *Abilities:* C1 convert time between timezones  
 *Narrative:* Timezone conversion; the Time server is relevant. Calendar tools are not needed.  
-*Needed (2):* none (no tool in the catalogue can serve it)  
+*Needed (2):* Time: `convert_time` ("Convert time between timezones.") [C1]  
 *Partial (1):* Travel Planner: `getTimeZone` ("Get timezone information for a location")  
-*Not relevant (0), ranked high by BM25:* Tinybird: `llms-tinybird-docs` ("Contains the whole Tinybird product documentation, so you can use it…"); Momento: `set` ("Sets the value in cache with a given Time To Live (TTL) seconds. If a…")
+*Not relevant (0), ranked high by BM25:* Tinybird: `llms-tinybird-docs` ("Contains the whole Tinybird product documentation, so you can use it…"); lsp-mcp: `close_document` ("Closes a file in the LSP server when you're done working with it.")
 
 **H13** (1 abilities) Our nightly data jobs keep failing and I can't tell which ones broke or since when.  
 *Abilities:* C1 check status of scheduled data jobs/pipelines  
@@ -273,27 +273,27 @@
 *Abilities:* C1 create a task/reminder  
 *Narrative:* Create a task in a to-do app; Todoist is the named and best match, TickTick and Google Tasks are partially relevant alternatives. Calendar tools are weaker.  
 *Needed (2):* Todoist: `todoist_create_task` ("Create new tasks with various attributes.") [C1]  
-*Partial (1):* Apple Calendar: `Event Creation` ("Creates calendar events based on natural language input.")  
+*Partial (1):* Dart: `create_task` ("Create a new task with title, description, status, priority, size,…")  
 *Not relevant (0), ranked high by BM25:* ServiceNow: `add_comment` ("Add a comment to an incident in ServiceNow"); ServiceNow: `add_group_members` ("Add members to a group in ServiceNow")
 
 **H16** (1 abilities) I'd like to know whether huge crypto transfers have been happening lately.  
 *Abilities:* C1 track large crypto transactions  
 *Narrative:* Needs large-transaction monitoring; whale-tracker-mcp is relevant. Crypto price and news servers are only partially relevant.  
 *Needed (2):* whale-tracker-mcp: `get_recent_transactions` ("Fetch recent whale transactions with optional filters for blockchain,…") [C1]  
-*Partial (1):* cryptopanic-mcp-server: `get_crypto_news` ("Fetches cryptocurrency news, analysis, or videos from CryptoPanic.")  
+*Partial (1):* CoinMarketCap: `contentLatest` ("Get latest cryptocurrency news and content")  
 *Not relevant (0), ranked high by BM25:* Virtual location (Google Street View,etc.): `tips` ("Guides you on how to set up features that have not yet been set."); Virtual location (Google Street View,etc.): `add_like` ("Adds a like to the specified post.")
 
 **H17** (1 abilities) Search arXiv for recent papers on evaluating retrieval-augmented generation.  
 *Abilities:* C1 search arXiv papers  
 *Narrative:* Academic paper search on arXiv; Scholarly is relevant, DBLP is partially relevant. General web search is only partial.  
-*Needed (2):* none (no tool in the catalogue can serve it)  
+*Needed (2):* Scholarly: `search-arxiv` ("Search arXiv for articles related to the given keyword.") [C1]  
 *Partial (1):* Exa: `research_paper_search` ("Specialized search focused on academic papers and research content.")  
 *Not relevant (0), ranked high by BM25:* Memory: `search_nodes` ("Search for nodes based on a query."); AWS: `Code Scanning for Secure Diagram Generation` ("Scan code to ensure secure diagram generation.")
 
 **H18** (1 abilities) Turn quarterly sales of 12, 18, 15 and 22 into a bar chart image I can drop into my slides.  
 *Abilities:* C1 generate a bar chart image  
 *Narrative:* Chart generation from given numbers; QuickChart and Vega-Lite are relevant. Spreadsheet or SQL servers are not needed.  
-*Needed (2):* QuickChart: `download_chart` ("Download a chart image to a local file") [C1]  
+*Needed (2):* QuickChart: `generate_chart` ("Generate a chart URL using QuickChart.io") [C1]  
 *Partial (1):* StarRocks: `query_and_plotly_chart` ("Executes a SQL query, loads the results into a Pandas DataFrame, and…")  
 *Not relevant (0), ranked high by BM25:* Pinecone: `process-document` ("Process a document into chunks and upsert them into the Pinecone…"); Solana Agent Kit: `depositIntoDriftVault` ("Deposits tokens into a Drift vault.")
 
@@ -321,7 +321,7 @@
 **H22** (2 abilities) Find a free slot tomorrow afternoon on my Google Calendar and set up a 30-minute catch-up with Sam.  
 *Abilities:* C1 find free time slots on calendar; C2 create calendar event  
 *Narrative:* Free-slot search then event creation, both in Google Calendar. Apple Calendar is a different product and only partially relevant.  
-*Needed (2):* Google Calendar: `find_free_time` ("Find available time slots in the calendar") [C1]  
+*Needed (2):* Google Calendar: `create_event` ("Create a new calendar event") [C2]; Google Calendar: `find_free_time` ("Find available time slots in the calendar") [C1]  
 *Partial (1):* Apple Calendar: `Event Creation` ("Creates calendar events based on natural language input.")  
 *Not relevant (0), ranked high by BM25:* Virtual location (Google Street View,etc.): `tips` ("Guides you on how to set up features that have not yet been set."); Google Calendar: `delete_event` ("Delete a calendar event")
 
@@ -335,7 +335,7 @@
 **H24** (2 abilities) Scrape the pricing page at example.com/pricing with Firecrawl and save the plans as new rows in my Airtable base.  
 *Abilities:* C1 scrape a web page; C2 add records to Airtable  
 *Narrative:* Scrape then write to Airtable. Firecrawl for C1 (other scrapers partially), Airtable write tools for C2. Google Sheets is a different product.  
-*Needed (2):* Firecrawl: `firecrawl_extract` ("Extract structured information from web pages using LLM capabilities.") [C1]; Airtable: `create_record` ("Creates a new record in a table") [C2]  
+*Needed (2):* Firecrawl: `firecrawl_scrape` ("Scrape content from a single URL with advanced options.") [C1]; Airtable: `create_record` ("Creates a new record in a table") [C2]  
 *Partial (1):* Firecrawl: `firecrawl_search` ("Search the web and optionally extract content from search results.")  
 *Not relevant (0), ranked high by BM25:* NS Travel Information: `Ticket Prices` ("Gets accurate pricing for single and return journeys, including…"); Airtable: `create_table` ("Creates a new table in a base")
 
@@ -349,7 +349,7 @@
 **H26** (2 abilities) I want to remember the main points of this online article so I stop forgetting them.  
 *Abilities:* C1 fetch article text; C2 create flashcards  
 *Narrative:* Get the article content, then make spaced-repetition cards with Rember or Anki. Note-taking servers are only partially relevant for C2.  
-*Needed (2):* Exa: `crawling` ("Extracts content from specific URLs, useful for reading articles,…") [C1]  
+*Needed (2):* Exa: `crawling` ("Extracts content from specific URLs, useful for reading articles,…") [C1]; Rember: `create_flashcards` ("Creates flashcards with AI by taking a list of notes from Claude and…") [C2]  
 *Partial (1):* Kagi Search: `summarizer` ("Generates a summary of the content, such as a video, based on the URL…")  
 *Not relevant (0), ranked high by BM25:* iTerm MCP: `send_control_character` ("Sends a control character to the active iTerm terminal."); iTerm MCP: `write_to_terminal` ("Writes to the active iTerm terminal, often used to run a command.…")
 
@@ -384,7 +384,7 @@
 **H31** (3 abilities) Find pods crashing in the production namespace, grab their logs, and create a Jira ticket with what you find.  
 *Abilities:* C1 list crashing pods; C2 get pod logs; C3 create Jira ticket  
 *Narrative:* Kubernetes server tools for C1 and C2; Atlassian Jira for C3. Linear or GitHub issues are different trackers.  
-*Needed (2):* Kubernetes and OpenShift: `pods_list` ("List all the Kubernetes pods in the current cluster from all…") [C1]; mcp-k8s-go: `Get Kubernetes pod logs` ("Retrieves logs from a specified Kubernetes pod.") [C2]  
+*Needed (2):* Atlassian: `jira_create_issue` ("Create a new issue") [C3]; Kubernetes and OpenShift: `pods_list` ("List all the Kubernetes pods in the current cluster from all…") [C1]; Kubernetes and OpenShift: `pods_log` ("Get the logs of a Kubernetes Pod in the current or provided namespace…") [C2]  
 *Partial (1):* Kubernetes and OpenShift: `pods_get` ("Get a Kubernetes Pod in the current or provided namespace with the…")  
 *Not relevant (0), ranked high by BM25:* Grafana: `find_error_pattern_logs` ("Finds elevated error patterns in Loki logs"); Kubernetes and OpenShift: `pods_delete` ("Delete a Kubernetes Pod in the current or provided namespace with the…")
 
@@ -393,7 +393,7 @@
 *Narrative:* Place search and travel-time from Google Maps or Travel Planner; event creation in Google Calendar. Airbnb or weather tools are not relevant.  
 *Needed (2):* Apple Calendar: `Event Creation` ("Creates calendar events based on natural language input.") [C3]; Travel Planner: `searchPlaces` ("Search for places using Google Places API") [C1]; Travel Planner: `calculateRoute` ("Calculate route between two locations") [C2]  
 *Partial (1):* AWS: `Search for Places Near a Location` ("Search for places near a specified location.")  
-*Not relevant (0), ranked high by BM25:* Inoyu: `get_my_profile` ("Get your profile using environment variables. Automatically generates…"); Fantasy PL: `get_my_team` ("View your authenticated team (requires authentication)")
+*Not relevant (0), ranked high by BM25:* Google Calendar: `find_free_time` ("Find available time slots in the calendar"); Alibaba Cloud AnalyticDB for MySQL: `execute_sql` ("Execute a SQL query in the AnalyticDB for MySQL Cluster")
 
 **H33** (3 abilities) Something on our servers seems to be spiking; check the numbers and logs and send a ping to my phone with what you find.  
 *Abilities:* C1 check server metrics; C2 check logs; C3 send phone notification  
@@ -405,14 +405,14 @@
 **H34** (3 abilities) Pull Nvidia's latest earnings call transcript and its last 30 days of stock prices, then save a note about both in my Obsidian vault.  
 *Abilities:* C1 get earnings call transcript; C2 get stock price history; C3 create Obsidian note  
 *Narrative:* Transcript from Octagon; prices from Financial Datasets or Octagon; note writing with obsidian-mcp. Basic Memory is only a partial alternative for C3.  
-*Needed (2):* Octagon: `octagon-transcripts-agent` ("Analyze earnings call transcripts.") [C1]; Octagon: `octagon-stock-data-agent` ("Access stock market data.") [C2]; obsidian-mcp: `create-note` ("Create a new note") [C3]  
+*Needed (2):* Financial Datasets: `get_historical_stock_prices` ("Gets historical stock prices for a company.") [C2]; Octagon: `octagon-transcripts-agent` ("Analyze earnings call transcripts.") [C1]; obsidian-mcp: `create-note` ("Create a new note") [C3]  
 *Partial (1):* Financial Datasets: `get_current_stock_price` ("Get the current / latest price of a company.")  
 *Not relevant (0), ranked high by BM25:* obsidian-mcp: `read-note` ("Read the contents of a note"); obsidian-mcp: `search-vault` ("Search notes in the vault")
 
 **H35** (3 abilities) Take the lecture PDF in my S3 bucket, turn it into text, and make Anki flashcards out of it for my exam.  
 *Abilities:* C1 retrieve PDF from S3; C2 convert PDF to markdown; C3 create Anki flashcards  
 *Narrative:* S3 retrieval for C1, a document converter like Markdownify for C2, Anki card creation for C3. Google Drive is a different storage product.  
-*Needed (2):* Vectorize: `extract` ("Extracts text from a document and chunks it into Markdown format.") [C2]; AWS: `s3_object_read` ("Read an object's content from S3") [C1]  
+*Needed (2):* Vectorize: `extract` ("Extracts text from a document and chunks it into Markdown format.") [C2]; Anki: `add_card` ("Creates a new card in the Default Anki deck") [C3]; AWS: `s3_object_read` ("Read an object's content from S3") [C1]  
 *Partial (1):* Rember: `create_flashcards` ("Creates flashcards with AI by taking a list of notes from Claude and…")  
 *Not relevant (0), ranked high by BM25:* Alibaba Cloud AnalyticDB for MySQL: `execute_sql` ("Execute a SQL query in the AnalyticDB for MySQL Cluster"); AWS: `s3_bucket_delete` ("Delete an S3 bucket")
 
@@ -420,7 +420,7 @@
 *Abilities:* C1 screenshot of web page; C2 upload image for shareable link; C3 notify design team  
 *Narrative:* Screenshot tool for C1, image hosting such as Gyazo or Cloudinary for C2, chat posting for C3 (Discord). Page scrapers do not produce an image.  
 *Needed (2):* ScreenshotOne: `render-website-screenshot` ("Render a screenshot of a website and returns it as an image.") [C1]; Discord: `send_webhook_message` ("Send a message via webhook") [C3]  
-*Partial (1):* mac-messages-mcp: `send_message` ("Sends a new message through iMessage.")  
+*Partial (1):* Graphlit: `Screenshot Page` ("Takes screenshots of web pages and ingests them.")  
 *Not relevant (0), ranked high by BM25:* ClickUp: `update_document_page` ("Update a document page"); iTerm MCP: `write_to_terminal` ("Writes to the active iTerm terminal, often used to run a command.…")
 
 **H37** (3 abilities) Check the latest GitHub Actions run for my repo, pull the logs of the failing job, and post a summary in the Slack #ci channel.  
@@ -433,7 +433,7 @@
 **H38** (3 abilities) Find a cheap Airbnb in Lisbon for next month, check the weather there, and add the trip to my Apple Calendar.  
 *Abilities:* C1 search Airbnb listings; C2 check weather; C3 add trip to Apple Calendar  
 *Narrative:* Airbnb search for C1, forecast for C2, Apple Calendar event for C3. Google Calendar is a different product and only partially relevant.  
-*Needed (2):* Apple Calendar: `Event Creation` ("Creates calendar events based on natural language input.") [C3]; mcp_weather: `get_weather_by_datetime_range` ("Retrieves weather information for a specified city between start and…") [C2]  
+*Needed (2):* Airbnb: `airbnb_search` ("Search for Airbnb listings") [C1]; Apple Calendar: `Event Creation` ("Creates calendar events based on natural language input.") [C3]; mcp_weather: `get_weather_by_datetime_range` ("Retrieves weather information for a specified city between start and…") [C2]  
 *Partial (1):* Airbnb: `airbnb_listing_details` ("Get detailed information about a specific Airbnb listing")  
 *Not relevant (0), ranked high by BM25:* Google Calendar: `find_free_time` ("Find available time slots in the calendar"); Apple Calendar: `Calendar Management` ("Manages and provides information about available calendars.")
 
@@ -441,27 +441,27 @@
 *Abilities:* C1 analyze cloud spend by month; C2 find which resources drive cost; C3 write a document  
 *Narrative:* Cost data from AWS Cost Explorer, resource inspection through AWS Resources Operations, and a document tool such as Outline. Azure tools are the wrong cloud.  
 *Needed (2):* AWS: `Analyze and Visualize Costs` ("Analyze and visualize AWS costs.") [C1]; ClickUp: `create_document` ("Create a document") [C3]  
-*Partial (1):* AWS Cost Explorer: `get_detailed_breakdown_by_day` ("Delivers a comprehensive analysis of costs by region, service, and…")  
+*Partial (1):* AWS Cost Explorer: `get_ec2_spend_last_day` ("Retrieves EC2 spending data for the previous day")  
 *Not relevant (0), ranked high by BM25:* Alibaba Cloud AnalyticDB for MySQL: `execute_sql` ("Execute a SQL query in the AnalyticDB for MySQL Cluster"); ClickUp: `get_document` ("Get a document")
 
 **H40** (3 abilities) Search Exa for recent articles on vector databases, extract the text of the top three pages with Tavily, and save a summary in Basic Memory.  
 *Abilities:* C1 web search; C2 extract page content; C3 save notes to memory  
 *Narrative:* Search with Exa, page extraction with Tavily or similar, persistent notes with Basic Memory. Memory or mem0 are only partially relevant for C3.  
-*Needed (2):* Exa: `crawling` ("Extracts content from specific URLs, useful for reading articles,…") [C2]; Basic Memory: `write_note` ("Create or update notes in the knowledge base.") [C3]  
+*Needed (2):* Exa: `web_search_exa` ("Performs real-time web searches with optimized results and content…") [C1]; Exa: `crawling` ("Extracts content from specific URLs, useful for reading articles,…") [C2]; Basic Memory: `write_note` ("Create or update notes in the knowledge base.") [C3]  
 *Partial (1):* AgentQL: `extract-web-data` ("Extracts structured data from a given URL using a prompt to describe…")  
 *Not relevant (0), ranked high by BM25:* Exa: `wikipedia_search_exa` ("Search and retrieve information from Wikipedia articles on specific…"); Basic Memory: `search_notes` ("Search across the knowledge base.")
 
 **H41** (4 abilities) Pull this week's orders from Shopify, total the revenue with the calculator, put the rows in a Google Sheet, and email the sheet link to my accountant.  
 *Abilities:* C1 list recent Shopify orders; C2 sum totals; C3 write rows to Google Sheets; C4 email link  
 *Narrative:* Shopify orders for C1, Calculator for C2, Google Sheets write for C3, Gmail send for C4. Stripe or Xero are different data sources.  
-*Needed (2):* Calculator: `calculate` ("Calculates/evaluates the given expression.") [C2]; Google Sheets: `update_cells` ("Writes data to a specific range. Overwrites existing data.") [C3]  
+*Needed (2):* Calculator: `calculate` ("Calculates/evaluates the given expression.") [C2]; Google Sheets: `update_cells` ("Writes data to a specific range. Overwrites existing data.") [C3]; Shopify: `get-orders` ("Get orders with optional filtering") [C1]  
 *Partial (1):* Google Sheets: `share_spreadsheet` ("Shares a spreadsheet with specified users/emails and roles.")  
 *Not relevant (0), ranked high by BM25:* Google Sheets: `sheetData` ("Reads cell values from a sheet and range (or whole sheet)."); Google Sheets: `get_sheet_data` ("Reads data from a range in a sheet.")
 
 **H42** (4 abilities) Go through today's messages in #bugs on Slack, make a Linear ticket for each real bug, reply in the thread with the link, and remind me tomorrow in Todoist.  
 *Abilities:* C1 read Slack channel messages; C2 create Linear issues; C3 reply in thread; C4 create reminder  
 *Narrative:* Slack read and reply for C1 and C3, Linear creation for C2, Todoist task for C4. Discord and Jira are different products.  
-*Needed (2):* Linear: `linear_create_issue` ("Create a new Linear issue.") [C2]; Slack: `conversations_history` ("Get messages from the channel by channelID") [C1]  
+*Needed (2):* Linear: `linear_create_issue` ("Create a new Linear issue.") [C2]; Slack: `conversations_history` ("Get messages from the channel by channelID") [C1]; Slack: `slack_reply_to_thread` ("Reply to a specific message thread") [C3]  
 *Partial (1):* Dynatrace: `send_slack_message` ("Sends Slack messages using the Slack Connector.")  
 *Not relevant (0), ranked high by BM25:* Slack: `slack_get_thread_replies` ("Get all replies in a message thread"); Linear (Go): `linear_update_issue` ("Updates an existing Linear issue's properties.")
 
@@ -482,8 +482,8 @@
 **H45** (4 abilities) Take my latest Strava runs, work out my average pace, make a chart of it, and drop it into a note in Obsidian.  
 *Abilities:* C1 get recent Strava runs; C2 compute average pace; C3 draw a chart; C4 save to Obsidian  
 *Narrative:* Strava activities for C1, Calculator for C2, a chart server for C3, Obsidian note for C4. Chess or soccer data servers are unrelated.  
-*Needed (2):* obsidian-mcp: `create-note` ("Create a new note") [C4]; Strava: `get-recent-activities` ("Fetches the authenticated user's recent activities.") [C1]  
-*Partial (1):* Basic Memory: `write_note` ("Create or update notes in the knowledge base.")  
+*Needed (2):* obsidian-mcp: `create-note` ("Create a new note") [C4]; QuickChart: `generate_chart` ("Generate a chart URL using QuickChart.io") [C3]; Strava: `get-recent-activities` ("Fetches the authenticated user's recent activities.") [C1]  
+*Partial (1):* StarRocks: `query_and_plotly_chart` ("Executes a SQL query, loads the results into a Pandas DataFrame, and…")  
 *Not relevant (0), ranked high by BM25:* Strava: `export-route-gpx` ("Exports a specific route in GPX format and saves it locally."); Strava: `export-route-tcx` ("Exports a specific route in TCX format and saves it locally.")
 
 **H46** (5 abilities) Something's wrong in production: find the errors, check the numbers, see what changed recently in the code, open a ticket, and warn the team.  
@@ -491,7 +491,7 @@
 *Narrative:* Errors (Sentry), metrics (Prometheus or Datadog), commits (GitHub or Git), ticket (Atlassian), chat alert (Discord). Planning or database servers are not relevant.  
 *Needed (2):* Dynatrace: `send_slack_message` ("Sends Slack messages using the Slack Connector.") [C5]; Grafana: `query_loki_logs` ("Query and retrieve logs using LogQL (either log or metric queries)") [C1]; Logfire: `arbitrary_query` ("Run custom SQL queries on your OpenTelemetry traces and metrics") [C2]  
 *Partial (1):* Grafana: `find_slow_requests` ("Finds slow requests from the relevant tempo datasources")  
-*Not relevant (0), ranked high by BM25:* Kubernetes and OpenShift: `pods_list_in_namespace` ("List all the Kubernetes pods in the specified namespace in the…"); code-executor: `execute_code` ("Executes Python code in the configured environment.")
+*Not relevant (0), ranked high by BM25:* code-executor: `check_installed_packages` ("Checks if packages are already installed in the environment."); Kubernetes and OpenShift: `pods_list_in_namespace` ("List all the Kubernetes pods in the specified namespace in the…")
 
 **H47** (5 abilities) Find arXiv papers on dense retrieval, get BibTeX entries from DBLP, write notes in Obsidian, make Anki cards from the key ideas, and add a Google Task to read them.  
 *Abilities:* C1 search arXiv; C2 get DBLP BibTeX; C3 write Obsidian note; C4 create Anki cards; C5 add Google Tasks reminder  
@@ -510,13 +510,13 @@
 **H49** (5 abilities) I want to turn that talk I watched on YouTube into a short narrated slideshow video and get a link I can share.  
 *Abilities:* C1 get transcript of a video; C2 turn text into narration audio; C3 generate images; C4 edit them into a video; C5 upload for a link  
 *Narrative:* YouTube transcript, ElevenLabs speech, image generation, a video editor and Cloudinary upload for the link. DaVinci Resolve is only a partial alternative for C4.  
-*Needed (2):* Image Generation: `generate_image` ("Generates images using the Flux model based on text prompts.") [C3]  
+*Needed (2):* Image Generation: `generate_image` ("Generates images using the Flux model based on text prompts.") [C3]; Placid.app: `placid_generate_video` ("Generate videos by combining Placid templates with dynamic content…") [C4]; YouTube: `transcripts.getTranscript` ("Retrieve the transcript of a video, supporting multiple languages.") [C1]  
 *Partial (1):* Kagi Search: `summarizer` ("Generates a summary of the content, such as a video, based on the URL…")  
 *Not relevant (0), ranked high by BM25:* iOS Simulator: `processInstruction` ("Processes a natural language instruction and performs the…"); iTerm MCP: `send_control_character` ("Sends a control character to the active iTerm terminal.")
 
 **H50** (5 abilities) Query last month's refunds from our Snowflake warehouse, chart them by day with QuickChart, upload the chart to Gyazo, send the link on Telegram, and create a ClickUp review task.  
 *Abilities:* C1 run Snowflake SQL; C2 chart results; C3 upload chart image; C4 post link on Telegram; C5 create ClickUp task  
 *Narrative:* Snowflake SQL, QuickChart, Gyazo upload, Telegram message, ClickUp task. Vega-Lite is a partial alternative chart tool for C2.  
-*Needed (2):* Gyazo: `gyazo_upload` ("Upload an image to Gyazo") [C3]; ClickUp: `create_bulk_tasks` ("Create multiple tasks") [C5]; QuickChart: `generate_chart` ("Generate a chart URL using QuickChart.io") [C2]  
+*Needed (2):* Gyazo: `gyazo_upload` ("Upload an image to Gyazo") [C3]; ClickUp: `create_task` ("Create a task") [C5]; QuickChart: `generate_chart` ("Generate a chart URL using QuickChart.io") [C2]  
 *Partial (1):* ClickHouse: `run_select_query` ("Execute SQL queries on your ClickHouse cluster.")  
 *Not relevant (0), ranked high by BM25:* Xero-mcp-server: `list_accounts` ("Retrieves the full chart of accounts"); ClickUp: `create_task_comment` ("Add a comment to a task")
