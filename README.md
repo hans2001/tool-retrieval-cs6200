@@ -44,3 +44,9 @@ python src/figures.py
 
 The LLM sub-queries are stored in `data/decomp_blind.tsv` and `heldout/data/decomp_blind.tsv`, so
 re-running retrieval does not need an LLM.
+
+## License
+
+MIT (see `LICENSE`) for the code and for our own files: requests, abilities, labels, runs, results and the report.
+It does not cover third-party data: the MCP-Zero tool collection (tool names and descriptions, some quoted in the
+report's Appendix D) and ToolLens keep their own terms, which is why neither is included here.
