@@ -112,6 +112,7 @@ def main():
     for name, L in sets.items():
         sc = {r: np.array([cap_recall([t for t, _ in runs[r][q][:10]], L, q, caps[q]) for q in ans]) for r in RUNS}
         if name == "final":
+            sc_final = sc
             with (ROOT / "results" / "perquery.tsv").open("w", encoding="utf-8") as f:   # for src/figures.py (fig4)
                 f.write("qid\tstratum\t" + "\t".join(RUNS) + "\n")
                 for i, q in enumerate(ans):
@@ -139,6 +140,13 @@ def main():
                    f"(mean top-1 answerable {np.mean([top1[q] for q in ans]):.3f}, no-tool {np.mean([top1[q] for q in no_tool]):.3f})")
     out.append("  RRF runs (hybrid, split, split+whole) keep only ranks (score = f(rank)), so their top-1 score is the same for every request:"
                " they cannot abstain by score. Every system returns 10 tools for every no-tool request.")
+    out.append("\n=== Reviewer check: vs the strongest whole-request system on held-out (dense_srv), not pre-registered ===")
+    rng = np.random.default_rng(0)
+    for a in ["decomp_whole_blind", "decomp_hybrid_blind"]:
+        d = sc_final[a] - sc_final["dense_srv"]
+        lo, hi = np.percentile(d[rng.integers(0, len(d), (20000, len(d)))].mean(1), [2.5, 97.5])
+        out.append(f"{a} vs dense_srv: {d.mean():+.3f} [{lo:+.3f}, {hi:+.3f}] better/worse {(d > 0).sum()}/{(d < 0).sum()}"
+                   f" p={perm_test(sc_final[a], sc_final['dense_srv']):.4f}")
     text = "\n".join(out)
     print(text)
     (ROOT / "results" / "heldout.txt").write_text(text + "\n", encoding="utf-8")

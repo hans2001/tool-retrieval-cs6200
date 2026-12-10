@@ -76,4 +76,4 @@ decomp_whole_blind      0.745  1.000  0.850  0.667  0.465   0.0004
 
 === Reviewer check: vs the strongest whole-request system on held-out (dense_srv), not pre-registered ===
 decomp_whole_blind vs dense_srv: +0.130 [+0.061, +0.209] better/worse 11/0 p=0.0007
-decomp_hybrid_blind vs dense_srv: +0.092 [+0.002, +0.182] better/worse 14/5 p=0.0580
+decomp_hybrid_blind vs dense_srv: +0.092 [+0.002, +0.182] better/worse 14/5 p=0.0581
