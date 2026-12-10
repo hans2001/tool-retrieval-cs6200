@@ -2,7 +2,7 @@
 
 CS6200 Information Retrieval, Northeastern University, Fall 2026. Final project of Chak Sing Ho.
 
-**Start here: [`report.pdf`](report.pdf)** (8 pages; same text as [`REPORT.md`](REPORT.md)). Part 1 (Sections 1–8,
+**Start here: [`report.pdf`](report.pdf)** (10 pages with figures; same text as [`REPORT.md`](REPORT.md)). Part 1 (Sections 1–8,
 about 6 pages) answers the project questions in the order the assignment asks them; Part 2 shows six sample
 requests with narratives and judged tools. Everything the report does not print is in this repository.
 
@@ -28,9 +28,9 @@ requests with narratives and judged tools. Everything the report does not print 
 | How results should be organized | §4 | `runs/`, `heldout/runs/` |
 | Evaluation metrics and significance testing | §5 | `src/evaluate.py`, `src/significance.py` |
 | Implementation (13 systems, held-out design, who did what) | §6 | `src/`, `heldout/src/`, `heldout/DESIGN.md` |
-| Every system on every metric | §7, Table 1 | `results/appendix_table.md` (also by request type), `results/final_table.txt` |
+| Every system on every metric | §7, Table 1, Figure 1 | `results/appendix_table.md` (also by request type), `results/final_table.txt` |
 | Analysis: tool-side text, LLM rewriting, held-out, concat control | §7.1, §7.2 | `heldout/results/heldout.txt`, `results/concat_control.txt`, `results/name_split.txt` |
-| External check (ToolLens) | §7.3, Figure 1 | `results/toollens.txt`, `results/toollens_analysis.txt` |
+| External check (ToolLens) | §7.3, Figure 4 | `results/toollens.txt`, `results/toollens_analysis.txt` |
 | Requests no tool can serve | §7.4 | `heldout/results/heldout.txt`, `heldout/results/abstain_rrf.txt` |
 | Error analysis | §7.5 | `results/error_analysis.md` |
 | Label quality (second judge, blind human check) | §3 | `results/judge2.txt`, `heldout/results/human_check.txt`, `results/human_sensitivity.txt` |
