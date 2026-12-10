@@ -147,6 +147,15 @@ def main():
         lo, hi = np.percentile(d[rng.integers(0, len(d), (20000, len(d)))].mean(1), [2.5, 97.5])
         out.append(f"{a} vs dense_srv: {d.mean():+.3f} [{lo:+.3f}, {hi:+.3f}] better/worse {(d > 0).sum()}/{(d < 0).sum()}"
                    f" p={perm_test(sc_final[a], sc_final['dense_srv']):.4f}")
+    out.append("\n=== Complete coverage@10 (capR@10 = 1), final labels, descriptive, not pre-registered ===")
+    out.append(f"{'stratum':8s} {'n':>3s} {'hybrid':>7s} {'split+whole':>12s} {'coverable by pool':>18s}")
+    coverable = {q: all(any(qq == q and r == 2 and cc == c for (qq, _), (r, cc) in lab.items()) for c in caps[q]) for q in ans}
+    for s in ["n1", "n2", "n3", "n4+", "all"]:
+        idx = [i for i, q in enumerate(ans) if s == "all" or stratum(q) == s]
+        out.append(f"{s:8s} {len(idx):3d} {int(sum(sc_final['hybrid'][i] == 1 for i in idx)):7d} "
+                   f"{int(sum(sc_final['decomp_whole_blind'][i] == 1 for i in idx)):12d} {sum(coverable[ans[i]] for i in idx):18d}")
+    n_needed = [len({t for (qq, t), (r, _) in lab.items() if qq == q and r == 2}) for q in ans]
+    out.append(f"distinct grade-2 tools per answerable request: median {np.median(n_needed):g}, range {min(n_needed)}-{max(n_needed)}")
     text = "\n".join(out)
     print(text)
     (ROOT / "results" / "heldout.txt").write_text(text + "\n", encoding="utf-8")
