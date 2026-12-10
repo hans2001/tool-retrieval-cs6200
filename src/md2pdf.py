@@ -21,6 +21,7 @@ p, li { margin: 3pt 0; }
 table { border-collapse: collapse; margin: 6pt 0; font-size: 9.3pt; page-break-inside: avoid; }
 th, td { border: 1px solid #C9D2DA; padding: 2.5pt 5pt; vertical-align: top; }
 th { background: #EEF3F5; }
+td:first-child { white-space: nowrap; }
 img { max-width: 100%; display: block; margin: 6pt auto 2pt; page-break-inside: avoid; }
 blockquote { margin: 6pt 0; padding: 4pt 10pt; background: #EEF3F5; border-left: 3px solid #0F7C80; }
 code { font-family: Consolas, monospace; font-size: 9pt; background: #F3F5F7; padding: 0 2px; }

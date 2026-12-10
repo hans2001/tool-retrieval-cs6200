@@ -6,7 +6,7 @@ Picks, per request: one needed tool per ability (up to 3), one partial tool, and
 BM25 tools judged not relevant (the instructive negatives: retrieved but useless). All labels are the
 final label sets used in the report (dev: data/qrels_draft.tsv; held-out: final rule, see appendix_table.py).
 
-The report prints only SAMPLE (10 representative requests); all 75 are in results/appendix_examples.md.
+The report prints only SAMPLE (6 representative requests); all 75 are in results/appendix_examples.md.
 
 Usage: python src/appendix_examples.py   -> results/appendix_examples.md (all 75), results/appendix_examples_sample.md (report Appendix D)
 """
@@ -24,8 +24,8 @@ from evaluate import load_qrels, load_queries, load_run  # noqa: E402
 # Until the blind human labelling was finished (2026-12-09), pairs in its sample were hidden here to avoid leaking
 # labels. It is finished, so nothing is hidden now.
 HIDE_PAIRS = set()
-# single / multi / vague development requests, and held-out requests with 0, 1, 2, 3 and 5 abilities
-SAMPLE = ["Q01", "Q03", "Q07", "Q22", "Q23", "H01", "H12", "H29", "H33", "H46"]
+# one single, multi and vague development request; held-out requests with 0, 2 and 5 abilities
+SAMPLE = ["Q01", "Q07", "Q23", "H01", "H29", "H46"]
 HIDE = set()
 TOOLS = {d["id"]: d for d in map(json.loads, (ROOT / "data" / "corpus.jsonl").open(encoding="utf-8"))}
 
@@ -99,8 +99,8 @@ def main():
                                  hbm.get(r["hid"], [])) + "\n"
         out.append(blocks[r["hid"]])
     (ROOT / "results" / "appendix_examples.md").write_text("\n".join(out), encoding="utf-8")
-    sample = ["### D.1 Development requests (5 of 25)\n"] + [blocks[q] for q in SAMPLE if q.startswith("Q")] \
-        + ["### D.2 Held-out requests (5 of 50)\n"] + [blocks[q] for q in SAMPLE if q.startswith("H")]
+    sample = ["### Development requests (3 of 25)\n"] + [blocks[q] for q in SAMPLE if q.startswith("Q")] \
+        + ["### Held-out requests (3 of 50)\n"] + [blocks[q] for q in SAMPLE if q.startswith("H")]
     (ROOT / "results" / "appendix_examples_sample.md").write_text("\n".join(sample), encoding="utf-8")
     print("wrote results/appendix_examples.md", len(out) - 2, "requests; appendix_examples_sample.md", len(SAMPLE))
 

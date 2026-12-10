@@ -2,8 +2,9 @@
 
 CS6200 Information Retrieval, Northeastern University, Fall 2026. Final project of Chak Sing Ho.
 
-**Start here: [`report.pdf`](report.pdf)** (same text as [`REPORT.md`](REPORT.md)). Sections 1–8 are the
-7-page body (11 pages with Figures 1–4); Appendices A–D follow (19 pages in total).
+**Start here: [`report.pdf`](report.pdf)** (8 pages; same text as [`REPORT.md`](REPORT.md)). Part 1 (Sections 1–8,
+about 6 pages) answers the project questions in the order the assignment asks them; Part 2 shows six sample
+requests with narratives and judged tools. Everything the report does not print is in this repository.
 
 ## The project in four lines
 
@@ -22,19 +23,18 @@ CS6200 Information Retrieval, Northeastern University, Fall 2026. Final project 
 | Requirement | Report | Files |
 |---|---|---|
 | What the task is and why it matters | §1 | |
-| What the queries look like (text, length, types) | §2.1, Appendices A, B | `data/queries.tsv`, `heldout/data/queries.tsv`, `heldout/data/queries_raw.tsv` |
-| What a relevant result is, and how many there are | §1, §2.2 | see "Which label file is the real one" below |
-| Narratives with relevant and non-relevant examples | Appendix D (10 sample requests) | all 75 requests: `results/appendix_examples.md` |
-| How results are organized (a short ranked list per request) | §1, §3 | `runs/`, `heldout/runs/` |
-| Metrics and significance testing | §3 | `src/evaluate.py`, `src/significance.py` |
-| Systems and implementation | §3 | `src/` (development), `heldout/src/` (held-out copies) |
-| Every system on every metric | §4, Appendix C | `results/appendix_table.md`, `results/final_table.txt` |
-| Held-out replication | §2.3, §4.4 | `heldout/DESIGN.md` (written before any held-out run), `heldout/results/heldout.txt` |
-| External check (ToolLens) | §4.5 | `results/toollens.txt`, `results/toollens_analysis.txt` |
-| Requests no tool can serve | §4.6 | `heldout/results/heldout.txt`, `heldout/results/abstain_rrf.txt` |
-| Error analysis | §5 | `results/error_analysis.md` |
-| Label quality (second judge, blind human check) | §2.2, §2.3, §7 | `results/judge2.txt`, `heldout/results/human_check.txt`, `results/human_sensitivity.txt` |
-| Ablations (tool-name splitting, concat control) | §4.1, §4.4 | `results/name_split.txt`, `results/concat_control.txt` |
+| What the queries look like | §2, Part 2 | all requests: `data/queries.tsv`, `heldout/data/queries_raw.tsv` |
+| What a relevant result is, and how many there are | §3 | see "Which label file is the real one" below |
+| How results should be organized | §4 | `runs/`, `heldout/runs/` |
+| Evaluation metrics and significance testing | §5 | `src/evaluate.py`, `src/significance.py` |
+| Implementation (13 systems, held-out design, who did what) | §6 | `src/`, `heldout/src/`, `heldout/DESIGN.md` |
+| Every system on every metric | §7, Table 1 | `results/appendix_table.md` (also by request type), `results/final_table.txt` |
+| Analysis: tool-side text, LLM rewriting, held-out, concat control | §7.1, §7.2 | `heldout/results/heldout.txt`, `results/concat_control.txt`, `results/name_split.txt` |
+| External check (ToolLens) | §7.3, Figure 1 | `results/toollens.txt`, `results/toollens_analysis.txt` |
+| Requests no tool can serve | §7.4 | `heldout/results/heldout.txt`, `heldout/results/abstain_rrf.txt` |
+| Error analysis | §7.5 | `results/error_analysis.md` |
+| Label quality (second judge, blind human check) | §3 | `results/judge2.txt`, `heldout/results/human_check.txt`, `results/human_sensitivity.txt` |
+| Sample queries, narratives, relevant and non-relevant results | Part 2 (6 requests) | all 75: `results/appendix_examples.md` |
 
 ## Which label file is the real one
 
@@ -48,7 +48,7 @@ CS6200 Information Retrieval, Northeastern University, Fall 2026. Final project 
 
 The name `qrels_draft.tsv` is historical. An LLM drafted rounds 2–5 of the development labels, a second model relabelled
 all 1,180 rows blind (`data/judge2/`), and I checked round 1 and the 15 decisive disagreements
-(`data/hans_decisions.tsv`). It holds the final development labels (report §2.2); `data/qrels.tsv` is round 1 only.
+(`data/hans_decisions.tsv`). It holds the final development labels (report §3); `data/qrels.tsv` is round 1 only.
 The held-out final rule is `final()` in `heldout/src/analyze_heldout.py`; the 26 judge disagreements it counts as
 "not needed" are listed in `heldout/data/disagree.tsv`.
 
@@ -87,9 +87,9 @@ downloaded on first use), `nltk` (Porter stemmer) and `scipy`.
 5. Controls: `python src/concat_control.py`, `python src/name_split_ablation.py`.
 
 No LLM or API key is needed: the LLM sub-queries are stored in `data/decomp_blind.tsv` and `heldout/data/decomp_blind.tsv`
-(the prompt is in report Appendix A), and all LLM labels are stored as files.
+(the prompt is in the header of `data/decomp.tsv`), and all LLM labels are stored as files.
 
-**3. ToolLens (§4.5).** Not redistributed. Get the ToolLens data from the COLT repository (github.com/quchangle1/COLT,
+**3. ToolLens (§7.3).** Not redistributed. Get the ToolLens data from the COLT repository (github.com/quchangle1/COLT,
 `datasets/ToolLens`), place it under `external/toollens/` as described at the top of `src/toollens.py`, then run
 `python src/toollens.py` and `python src/toollens_analysis.py`.
 
@@ -111,21 +111,21 @@ heldout/src/            held-out copies of the pipeline (parameters frozen from 
 ## Who did what
 
 Claude models (Anthropic) drafted the development requests Q07–Q25, wrote the held-out requests, drafted and judged
-labels, and wrote the sub-queries; report §7 lists each role and explains why one model family in every role is the
+labels, and wrote the sub-queries; report §8 explains why one model family in every role is the
 main limitation. Code was written with the help of Claude Code. I designed the study and the metric, ran the
 experiments, labelled development
 round 1, decided the 15 decisive label disagreements, and labelled a blind random sample of 100 held-out pairs
-(report §2.3).
+(report §3).
 
 ## Not included
 
 - The MCP-Zero tool collection (`corpus.jsonl`) and its tool descriptions: its license is not stated, so only tool ids
-  and names are here. Appendix D of the report quotes short descriptions as examples.
+  and names are here. Part 2 of the report quotes short descriptions as examples.
 - ToolLens (no license).
 - Dense embeddings (`*.npy`); `run_dense.py` rebuilds them.
 
 ## License
 
 MIT (see `LICENSE`) for the code and for our own files: requests, abilities, labels, runs, results and the report.
-It does not cover third-party data: the MCP-Zero tool collection (tool names and descriptions, some quoted in the
-report's Appendix D) and ToolLens keep their own terms, which is why neither is included here.
+It does not cover third-party data: the MCP-Zero tool collection (tool names and descriptions, some quoted in
+Part 2 of the report) and ToolLens keep their own terms, which is why neither is included here.
