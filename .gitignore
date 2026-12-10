@@ -5,3 +5,4 @@ data/raw/
 *corpus.jsonl
 *.npy
 external/
+heldout/results/perquery.tsv
