@@ -1,0 +1,36 @@
+# qid	tool_id	draft_rel	cap	reason   (DRAFT by Claude 2026-12-02 for the 264 tools added to the pool by the dense runs; every pooled tool not listed = draft 0)
+Q01	s236_t01	1	C1	Rememberizer searches docs across synced sources; finds the doc only if Drive is connected
+Q03	s011_t07	1	C1	Azure PostgreSQL databases: only if the DB is on Azure (same rule as Neon/Heroku)
+Q03	s124_t03	1	C1	DBHub explains tables of a connected DB (Postgres supported); describes, not a plain list
+Q05	s135_t01	2	C1	DBLP publication search
+Q05	s135_t00	2	C1	DBLP publication search
+Q05	s135_t02	1	C1	DBLP, needs an author name
+Q06	s245_t00	2	C1	creates a ServiceNow incident (a ticket)
+Q06	s037_t41	1	C2	sends Slack notifications, but through Graphlit (same rule as Dynatrace send_slack_message)
+Q07	s284_t00	2	C1	natural language to SQL on a database
+Q08	s088_t02	1	C2	updates existing events, can't add new ones
+Q08	s156_t00	1	C2	lists events, can't add (same rule as Apple Calendar Smart Schedule)
+Q09	s261_t04	1	C2	Telegram send: chat app, team use uncertain
+Q12	s095_t00	1	C1	generic boto3: can call the Cost Explorer API, not a cost tool
+Q14	s229_t04	1	C1	generic Kubernetes access
+Q14	s024_t00	1	C1	Dynatrace problems from Kubernetes services
+Q16	s033_t11	2	C2	creates a pull request (Gitee)
+Q16	s013_t31	1	C1	Bitrise pipeline status, no failure details
+Q18	s113_t02	2	C1	latest crypto quotes
+Q18	s114_t37	1	C1	latest OHLCV: price is in it, not a spot quote
+Q18	s152_t09	1	C1	coin info (CoinGecko); price likely included
+Q18	s152_t10	1	C1	coin info (CoinMarketCap); price likely included
+Q18	s132_t05	1	C2	Discord DM to one user, not a channel post
+Q22	s066_t19	2	C1	performance metrics time series (Raygun)
+Q22	s047_t02	2	C1	SQL over traces and metrics (Logfire)
+Q22	s047_t00	1	C1	exceptions, not slowness
+Q22	s047_t01	1	C1	exceptions, not slowness
+Q22	s303_t00	1	C1	Sentry issue by id: errors, not slowness
+Q22	s303_t01	1	C1	Sentry issue by id: errors, not slowness
+Q22	s238_t07	1	C1	traces one HTTP request (timing)
+Q23	s268_t00	2	C1	searches places (Google Places)
+Q23	s268_t01	1	C1	details of a known place
+Q23	s268_t03	1	C1	timezone of the destination: small trip-prep help
+Q24	s080_t17	1	C1	own aged payables, one contact at a time
+Q25	s169_t03	2	C1	generates images (FLUX)
+Q25	s171_t00	2	C1	generates images (Flux)

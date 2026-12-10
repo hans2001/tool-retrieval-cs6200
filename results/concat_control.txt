@@ -1,0 +1,45 @@
+Concat control (added 2026-12-09, after all main results): is the gain of splitting from the LLM's WORDS
+or from the separate rankings?
+
+  concat_hybrid   join the blind LLM sub-queries into ONE query string and run it once through the same
+                  retrievers as split (bm25_stem_srv + dense_srv, RRF). Same words as split, one ranking.
+
+  concat ~ split   -> the gain comes from the LLM's rewritten words
+  concat ~ hybrid  -> the gain comes from one ranking per ability
+It does NOT separate "the LLM adds abilities the request never names" (the concat query has those words too),
+and it is not a natural LLM rewrite. No LLM calls; the decompositions are the existing blind files.
+
+On the MCP sets the pool was built from the 13 systems only, so tools that only concat retrieves are
+unlabelled and count as not needed: concat is a LOWER bound; judged@10 is reported.
+
+(2026-12-09 update: the tools only concat retrieves were labelled blind by the same judge models - dev: data/concat_labels_opus.tsv (14 rows; second judge data/concat_labels_sonnet.tsv agrees on needed? 14/14); held-out: heldout/data/concatA.tsv, concatB.tsv (56 rows; A and B agree on needed? 56/56). Sheets: src/concat_judge_prep.py.)
+
+=== MCP development (25 requests), capability recall@10, final labels ===
+  bm25         0.600   single 0.800 multi 0.600 vague 0.200   judged@10 1.000
+  hybrid       0.620   single 0.900 multi 0.550 vague 0.200   judged@10 1.000
+  split        0.940   single 0.900 multi 0.950 vague 1.000   judged@10 1.000
+  split+whole  0.840   single 1.000 multi 0.700 vague 0.800   judged@10 0.988
+  concat       0.880   single 0.900 multi 0.800 vague 1.000   judged@10 1.000
+  concat         vs hybrid         +0.260 [+0.080, +0.440]  better/worse 10/1  p=0.0211
+  concat         vs split          -0.060 [-0.120, +0.000]  better/worse 0/3  p=0.2491
+  split          vs hybrid         +0.320 [+0.120, +0.520]  better/worse 12/1  p=0.0068
+
+=== MCP held-out (40 answerable requests), capability recall@10, final labels ===
+  bm25         0.513   judged@10 1.000
+  hybrid       0.558   judged@10 1.000
+  dense_srv    0.615   judged@10 1.000
+  split        0.708   judged@10 1.000
+  split+whole  0.745   judged@10 1.000
+  concat       0.778   judged@10 1.000
+  concat         vs hybrid         +0.219 [+0.139, +0.308]  better/worse 19/0  p=0.0000
+  concat         vs split          +0.070 [-0.010, +0.147]  better/worse 13/5  p=0.0984
+  split          vs hybrid         +0.150 [+0.053, +0.254]  better/worse 14/4  p=0.0057
+
+=== ToolLens (300 requests), recall@10 (= capability recall@10), dataset labels ===
+  hybrid       0.466
+  split        0.359
+  split+whole  0.464
+  concat       0.421
+  concat         vs hybrid         -0.046 [-0.073, -0.018]  better/worse 107/93  p=0.0014
+  concat         vs split          +0.062 [+0.039, +0.085]  better/worse 133/35  p=0.0000
+  split          vs hybrid         -0.107 [-0.136, -0.079]  better/worse 26/106  p=0.0000

@@ -1,0 +1,12 @@
+answerable 40, no-tool 10; AUROC of the top-1 fused RRF score (95% bootstrap CI)
+  hybrid       raw sum                AUROC 0.469  [0.29, 0.66]
+  split        raw sum                AUROC 0.703  [0.46, 0.91]
+  split+whole  raw sum                AUROC 0.585  [0.36, 0.79]
+  hybrid       divided by #rankings   AUROC 0.469  [0.29, 0.66]
+  split        divided by #rankings   AUROC 0.318  [0.15, 0.51]
+  split+whole  divided by #rankings   AUROC 0.287  [0.15, 0.44]
+raw-score runs (same bootstrap):
+  bm25_base      raw top-1 score       AUROC 0.818  [0.68, 0.94]
+  bm25_stem_srv  raw top-1 score       AUROC 0.882  [0.78, 0.96]
+  dense          raw top-1 score       AUROC 0.730  [0.54, 0.89]
+  dense_srv      raw top-1 score       AUROC 0.757  [0.57, 0.92]

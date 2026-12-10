@@ -1,0 +1,26 @@
+# qid	type	abilities(;)	text
+Q01	single	C1	find the Q3 planning doc I saved in my drive last week
+Q02	single	C1	what will the weather be in Boston tomorrow
+Q03	single	C1	show me which tables exist in our postgres database
+Q04	single	C1	search the web for recent news about MCP security problems
+Q05	single	C1	find recent research papers about dense retrieval
+Q06	multi	C1;C2	file a bug for this crash and notify the team on slack
+Q07	multi	C1;C2	pull last month's sales numbers from our database and put them in a spreadsheet
+Q08	multi	C1;C2	read the latest emails from my manager and add any meetings to my calendar
+Q09	multi	C1;C2	take a screenshot of our homepage and post it in the team chat
+Q10	vague	C1	help me remember what we decided about pricing
+Q11	single	C1	translate this paragraph into Japanese
+Q12	single	C1	how much did we spend on AWS last month
+Q13	single	C1	get driving directions from Boston to New York
+Q14	single	C1	which of our kubernetes pods are crashing
+Q15	single	C1	convert this pdf into markdown
+Q16	multi	C1;C2	check why the CI build failed on our repo and open a pull request with the fix
+Q17	multi	C1;C2	find a free slot on my calendar next week and email the client an invite
+Q18	multi	C1;C2	look up the current bitcoin price and post it to our discord channel
+Q19	multi	C1;C2	save the content of this web page into my obsidian notes
+Q20	multi	C1;C2	create a stripe invoice for this customer and add a follow-up task to my todo list
+Q21	multi	C1;C2	find new errors in sentry and open a linear ticket for each one
+Q22	vague	C1	something is wrong with our website, it's really slow
+Q23	vague	C1;C2	help me get ready for my trip to Tokyo
+Q24	vague	C1	how are our finances looking this month
+Q25	vague	C1	I need a picture for my blog post

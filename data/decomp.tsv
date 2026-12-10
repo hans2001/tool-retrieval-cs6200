@@ -1,0 +1,41 @@
+# qid	sub-query   (LLM decomposition, generated 2026-12-08 by Claude Opus 5.5 from the QUERY TEXT ONLY with the prompt below; no run results were looked at)
+# Prompt: "An agent must pick tools for this request. Split it into one short search query per tool the agent will need,
+#          in the words a tool description would use (verbs like create/list/send/search + object). If one tool is enough,
+#          give one rewritten query. Output one query per line."
+# Limitation: the same model also drafted the narratives/abilities for Q07-Q25, so it may know the intended split.
+Q01	search files in Google Drive by name
+Q02	get weather forecast for a city and date
+Q03	list tables in a PostgreSQL database
+Q04	search the web for recent news articles
+Q05	search academic research papers
+Q06	create an issue or bug report in an issue tracker
+Q06	send a message to a Slack channel
+Q07	run a SQL query on a database
+Q07	write rows to a spreadsheet
+Q08	search and read emails from a sender
+Q08	create a calendar event
+Q09	take a screenshot of a web page by URL
+Q09	send a message with an image to a team chat channel
+Q10	search notes and team knowledge base
+Q11	translate text into another language
+Q12	get AWS cost and billing data for a time period
+Q13	get driving directions and route between two locations
+Q14	list Kubernetes pods and their status
+Q15	convert a PDF file to markdown
+Q16	get CI build status and failure logs
+Q16	create a pull request
+Q17	find free time slots in a calendar
+Q17	send an email
+Q18	get the current price of a cryptocurrency
+Q18	send a message to a Discord channel
+Q19	fetch the content of a web page by URL
+Q19	create a note in Obsidian
+Q20	create an invoice in Stripe
+Q20	create a task in a todo list
+Q21	list recent errors and issues in Sentry
+Q21	create an issue in Linear
+Q22	get website performance metrics, latency and traces
+Q23	search hotels and places to stay in a city
+Q23	get the weather forecast for a city
+Q24	get profit and loss, balance and transactions from accounting
+Q25	generate an image from a text prompt

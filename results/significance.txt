@@ -1,0 +1,38 @@
+metric capR@10, baseline bm25_base (mean 0.600), 100000 permutations, n=25
+run                      mean    diff     W/T/L        p
+bm25_stem               0.600  +0.000    0/25/0   1.0000
+bm25_stem_srv           0.620  +0.020    3/18/4   1.0000
+bm25_thes               0.760  +0.160    6/18/1   0.0781
+bm25_rm3                0.500  -0.100    0/21/4   0.1252
+dense                   0.540  -0.060    3/16/6   0.6192
+dense_srv               0.600  +0.000    6/13/6   1.0000
+hybrid                  0.620  +0.020    4/17/4   1.0000
+bm25_srv_cap            0.560  -0.040    1/21/3   0.7507
+hybrid_cap              0.620  +0.020    5/16/4   1.0000
+decomp_bm25_blind       0.900  +0.300   11/13/1   0.0037
+decomp_hybrid_blind     0.940  +0.340   11/13/1   0.0028
+decomp_bm25             1.000  +0.400   12/13/0   0.0005
+decomp_hybrid           1.000  +0.400   12/13/0   0.0005
+
+metric nDCG@10, baseline bm25_base (mean 0.329), 100000 permutations, n=25
+run                      mean    diff     W/T/L        p
+bm25_stem               0.312  -0.017     8/8/9   0.4811
+bm25_stem_srv           0.322  -0.007    11/5/9   0.8274
+bm25_thes               0.399  +0.070    15/6/4   0.0156
+bm25_rm3                0.313  -0.016    11/5/9   0.6690
+dense                   0.359  +0.030   15/0/10   0.5903
+dense_srv               0.379  +0.050    17/1/7   0.3709
+hybrid                  0.386  +0.057    13/3/9   0.1961
+bm25_srv_cap            0.309  -0.020    13/4/8   0.6060
+hybrid_cap              0.382  +0.053    15/2/8   0.2250
+decomp_bm25_blind       0.552  +0.223    21/1/3   0.0000
+decomp_hybrid_blind     0.586  +0.257    21/0/4   0.0000
+decomp_bm25             0.653  +0.324    22/0/3   0.0000
+decomp_hybrid           0.695  +0.367    22/0/3   0.0000
+
+metric capR@10, baseline bm25_stem_srv (mean 0.620), 100000 permutations, n=25
+run                      mean    diff     W/T/L        p
+hybrid                  0.620  +0.000    2/21/2   1.0000
+bm25_srv_cap            0.560  -0.060    2/20/3   0.5597
+bm25_thes               0.760  +0.140    7/17/1   0.0617
+decomp_hybrid_blind     0.940  +0.320   11/14/0   0.0009

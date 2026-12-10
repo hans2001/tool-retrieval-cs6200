@@ -1,0 +1,23 @@
+Rows where Hans and the final LLM label differ (row, request, server/tool: final -> Hans):
+    1 H23 Slack/slack_reply_to_thread: 1 - -> 2 C2
+    9 H32 Google Calendar/find_free_time: 0 - -> 1 C3
+   22 H46 Raygun/get_error_group: 2 C1 -> 1 C1
+   23 H40 Fetch/fetch: 2 C2 -> 1 C2
+   25 H49 Placid.app/placid_generate_video: 2 C4 -> 1 C4
+   27 H39 ClickUp/create_document_pages: 1 - -> 2 C3
+   35 H36 Graphlit/Screenshot Page: 1 - -> 2 C1
+   44 H32 Virtual location (Google Street View,etc.)/get_traveler_location: 0 - -> 1 C1
+   48 H44 Hyperbrowser/browser_use_agent: 1 - -> 0 -
+   58 H30 Slack/slack_get_channel_history: 0 - -> 1 C2
+   63 H45 obsidian-mcp/move-note: 0 - -> 1 C4
+   89 H46 Raygun/get_error_metrics_time_series: 1 - -> 2 C2
+
+final LLM labels (n = 40 answerable): hybrid 0.558, decomp_hybrid_blind 0.708, decomp_whole_blind 0.745, concat_hybrid_blind 0.777, bm25_base 0.513
+  decomp_hybrid_blind - hybrid: +0.150  better/worse 14/4  p=0.0057
+  decomp_whole_blind - hybrid: +0.187  better/worse 14/0  p=0.0001
+  concat_hybrid_blind - decomp_hybrid_blind: +0.070  better/worse 13/5  p=0.0984
+
+Hans's labels on the 100 rows (n = 40 answerable): hybrid 0.567, decomp_hybrid_blind 0.703, decomp_whole_blind 0.754, concat_hybrid_blind 0.772, bm25_base 0.513
+  decomp_hybrid_blind - hybrid: +0.136  better/worse 13/5  p=0.0133
+  decomp_whole_blind - hybrid: +0.187  better/worse 14/0  p=0.0001
+  concat_hybrid_blind - decomp_hybrid_blind: +0.070  better/worse 13/5  p=0.0984

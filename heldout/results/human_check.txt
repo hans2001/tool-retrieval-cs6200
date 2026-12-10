@@ -1,0 +1,15 @@
+Human check: 100 of 100 sample rows labelled by Hans (blind to the LLM labels)
+pool label shares used for re-weighting: {0: 1821, 1: 213, 2: 159}
+
+per stratum (final LLM label -> Hans's label):
+  final 2: n=40  Hans 2/1/0 = 37/3/0
+  final 1: n=30  Hans 2/1/0 = 4/25/1
+  final 0: n=30  Hans 2/1/0 = 0/4/26
+
+Hans vs final: needed? agreement 0.982 chance 0.859 kappa 0.870; 0/1/2 agreement 0.868 kappa 0.647  (re-weighted to the pool)
+
+Hans vs judge A: needed? agreement 0.985 chance 0.856 kappa 0.895; 0/1/2 agreement 0.871 kappa 0.656  (re-weighted to the pool)
+
+Hans vs judge B: needed? agreement 0.978 chance 0.845 kappa 0.860; 0/1/2 agreement 0.864 kappa 0.640  (re-weighted to the pool)
+
+ability match where both say 2: 37/37

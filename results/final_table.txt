@@ -1,0 +1,72 @@
+qrels: qrels_draft.tsv
+run                          group    n    capR@5   capR@10      R@10   nDCG@10 judged@10
+bm25_base                    all     25     0.500     0.600     0.360     0.329     1.000
+bm25_base                    single  10     0.800     0.800     0.592     0.526     1.000
+bm25_base                    multi   10     0.350     0.600     0.297     0.280     1.000
+bm25_base                    vague    5     0.200     0.200     0.022     0.034     1.000
+
+bm25_stem                    all     25     0.500     0.600     0.349     0.312     1.000
+bm25_stem                    single  10     0.800     0.800     0.533     0.455     1.000
+bm25_stem                    multi   10     0.350     0.600     0.329     0.302     1.000
+bm25_stem                    vague    5     0.200     0.200     0.022     0.046     1.000
+
+bm25_stem_srv                all     25     0.480     0.620     0.350     0.322     1.000
+bm25_stem_srv                single  10     0.700     0.900     0.550     0.453     1.000
+bm25_stem_srv                multi   10     0.300     0.450     0.290     0.308     1.000
+bm25_stem_srv                vague    5     0.400     0.400     0.072     0.087     1.000
+
+bm25_thes                    all     25     0.680     0.760     0.409     0.399     1.000
+bm25_thes                    single  10     0.900     0.900     0.642     0.531     1.000
+bm25_thes                    multi   10     0.600     0.700     0.337     0.407     1.000
+bm25_thes                    vague    5     0.400     0.600     0.087     0.121     1.000
+
+bm25_rm3                     all     25     0.460     0.500     0.302     0.313     1.000
+bm25_rm3                     single  10     0.800     0.800     0.558     0.511     1.000
+bm25_rm3                     multi   10     0.250     0.350     0.185     0.247     1.000
+bm25_rm3                     vague    5     0.200     0.200     0.022     0.046     1.000
+
+dense                        all     25     0.460     0.540     0.329     0.359     1.000
+dense                        single  10     0.700     0.800     0.592     0.575     1.000
+dense                        multi   10     0.350     0.450     0.210     0.259     1.000
+dense                        vague    5     0.200     0.200     0.044     0.126     1.000
+
+dense_srv                    all     25     0.500     0.600     0.405     0.379     1.000
+dense_srv                    single  10     0.700     0.800     0.700     0.556     1.000
+dense_srv                    multi   10     0.450     0.550     0.277     0.343     1.000
+dense_srv                    vague    5     0.200     0.300     0.072     0.097     1.000
+
+hybrid                       all     25     0.560     0.620     0.378     0.386     1.000
+hybrid                       single  10     0.800     0.900     0.600     0.547     1.000
+hybrid                       multi   10     0.500     0.550     0.335     0.391     1.000
+hybrid                       vague    5     0.200     0.200     0.022     0.054     1.000
+
+bm25_srv_cap                 all     25     0.420     0.560     0.311     0.309     1.000
+bm25_srv_cap                 single  10     0.600     0.800     0.475     0.431     1.000
+bm25_srv_cap                 multi   10     0.350     0.500     0.290     0.316     1.000
+bm25_srv_cap                 vague    5     0.200     0.200     0.022     0.052     1.000
+
+hybrid_cap                   all     25     0.540     0.620     0.329     0.382     1.000
+hybrid_cap                   single  10     0.700     0.800     0.500     0.545     1.000
+hybrid_cap                   multi   10     0.550     0.650     0.312     0.380     1.000
+hybrid_cap                   vague    5     0.200     0.200     0.022     0.060     1.000
+
+decomp_bm25_blind            all     25     0.800     0.900     0.578     0.552     1.000
+decomp_bm25_blind            single  10     0.900     0.900     0.717     0.696     1.000
+decomp_bm25_blind            multi   10     0.750     0.900     0.533     0.472     1.000
+decomp_bm25_blind            vague    5     0.700     0.900     0.392     0.422     1.000
+
+decomp_hybrid_blind          all     25     0.880     0.940     0.622     0.586     1.000
+decomp_hybrid_blind          single  10     0.900     0.900     0.767     0.724     1.000
+decomp_hybrid_blind          multi   10     0.800     0.950     0.563     0.523     1.000
+decomp_hybrid_blind          vague    5     1.000     1.000     0.449     0.437     1.000
+
+decomp_bm25                  all     25     0.880     1.000     0.721     0.653     1.000
+decomp_bm25                  single  10     0.900     1.000     0.892     0.774     1.000
+decomp_bm25                  multi   10     0.850     1.000     0.635     0.579     1.000
+decomp_bm25                  vague    5     0.900     1.000     0.552     0.555     1.000
+
+decomp_hybrid                all     25     0.900     1.000     0.732     0.695     1.000
+decomp_hybrid                single  10     0.900     1.000     0.892     0.778     1.000
+decomp_hybrid                multi   10     0.900     1.000     0.663     0.646     1.000
+decomp_hybrid                vague    5     0.900     1.000     0.552     0.629     1.000
+

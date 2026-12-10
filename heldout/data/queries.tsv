@@ -1,0 +1,51 @@
+# qid	type	abilities(;)	text   (held-out set, see heldout/DESIGN.md; type = number of needed abilities)
+H01	n0	-	Post a tweet on X announcing our v2.0 release and include the changelog link.
+H02	n0	-	Can you order me a large pepperoni pizza from Domino's to be delivered at 7pm tonight?
+H03	n0	-	I need to get across the city tomorrow morning and don't want to drive, can you get someone to pick me up?
+H04	n0	-	Create a new page in my Notion workspace called Q1 Roadmap and add a checklist of milestones.
+H05	n0	-	Play my Discover Weekly playlist on Spotify and turn the volume down a bit.
+H06	n0	-	I need to sort out my taxes for this year, can you file them for me?
+H07	n0	-	Book a round-trip flight from Boston to Hong Kong leaving December 20 and returning January 5, cheapest economy fare.
+H08	n0	-	Reply to the WhatsApp message from my mum and tell her I'll be home late tonight.
+H09	n0	-	Our website feels really slow for visitors in Asia, can you flush the CDN cache and fix it?
+H10	n0	-	Trigger the Jenkins nightly-build job for the payments service and tell me when it finishes green.
+H11	n1	C1	Use Open-Meteo to get the three-day forecast for Hong Kong.
+H12	n1	C1	What time is it in Hong Kong when it's 3pm Friday in New York? I need to tell my manager.
+H13	n1	C1	Our nightly data jobs keep failing and I can't tell which ones broke or since when.
+H14	n1	C1	Create a Linear issue titled 'Login page returns 500 on Safari' and put it in the Web team's backlog.
+H15	n1	C1	Add a reminder in Todoist to renew my passport before March.
+H16	n1	C1	I'd like to know whether huge crypto transfers have been happening lately.
+H17	n1	C1	Search arXiv for recent papers on evaluating retrieval-augmented generation.
+H18	n1	C1	Turn quarterly sales of 12, 18, 15 and 22 into a bar chart image I can drop into my slides.
+H19	n1	C1	I'm driving to a big US national park this weekend, is anything closed or dangerous there?
+H20	n1	C1	List the Docker containers currently running on my machine.
+H21	n2	C1;C2	Get the failure logs for the latest failed CircleCI pipeline on my backend repo and file a Linear issue summarizing the error.
+H22	n2	C1;C2	Find a free slot tomorrow afternoon on my Google Calendar and set up a 30-minute catch-up with Sam.
+H23	n2	C1;C2	Customers say checkout keeps breaking; find out what errors are happening and let the team know in chat.
+H24	n2	C1;C2	Scrape the pricing page at example.com/pricing with Firecrawl and save the plans as new rows in my Airtable base.
+H25	n2	C1;C2	Grab Apple's revenue for the last four years and draw a line chart of it.
+H26	n2	C1;C2	I want to remember the main points of this online article so I stop forgetting them.
+H27	n2	C1;C2	Query our Neon Postgres database for users who signed up this week, then write the count into a Google Sheets tab called Weekly Signups.
+H28	n2	C1;C2	Translate this release note into Japanese and email it to tokyo-team@acme.com.
+H29	n2	C1;C2	Help me find the quickest way from Amsterdam Centraal to Utrecht tomorrow and tell me whether it will rain.
+H30	n2	C1;C2	List my past-due Stripe subscriptions and send a Slack message to #finance with the customer names.
+H31	n3	C1;C2;C3	Find pods crashing in the production namespace, grab their logs, and create a Jira ticket with what you find.
+H32	n3	C1;C2;C3	Find good Italian restaurants near Fenway, see how long the walk is from my hotel, and put dinner at 7 on my calendar.
+H33	n3	C1;C2;C3	Something on our servers seems to be spiking; check the numbers and logs and send a ping to my phone with what you find.
+H34	n3	C1;C2;C3	Pull Nvidia's latest earnings call transcript and its last 30 days of stock prices, then save a note about both in my Obsidian vault.
+H35	n3	C1;C2;C3	Take the lecture PDF in my S3 bucket, turn it into text, and make Anki flashcards out of it for my exam.
+H36	n3	C1;C2;C3	I'd like a picture of how our landing page looks right now, a shareable link for it, and a heads-up to the design folks.
+H37	n3	C1;C2;C3	Check the latest GitHub Actions run for my repo, pull the logs of the failing job, and post a summary in the Slack #ci channel.
+H38	n3	C1;C2;C3	Find a cheap Airbnb in Lisbon for next month, check the weather there, and add the trip to my Apple Calendar.
+H39	n3	C1;C2;C3	Work out how much my cloud bill went up this month, find what's responsible, and write it up in a document my boss can read.
+H40	n3	C1;C2;C3	Search Exa for recent articles on vector databases, extract the text of the top three pages with Tavily, and save a summary in Basic Memory.
+H41	n4+	C1;C2;C3;C4	Pull this week's orders from Shopify, total the revenue with the calculator, put the rows in a Google Sheet, and email the sheet link to my accountant.
+H42	n4+	C1;C2;C3;C4	Go through today's messages in #bugs on Slack, make a Linear ticket for each real bug, reply in the thread with the link, and remind me tomorrow in Todoist.
+H43	n4+	C1;C2;C3;C4	I want to plan a week in Lisbon: somewhere to sleep, how far things are from each other, things worth seeing, and all of it written up in a doc.
+H44	n4+	C1;C2;C3;C4	Take a screenshot of our competitor's pricing page, scrape its text with Firecrawl, compare with our plans in Airtable, and message the result on Telegram.
+H45	n4+	C1;C2;C3;C4	Take my latest Strava runs, work out my average pace, make a chart of it, and drop it into a note in Obsidian.
+H46	n4+	C1;C2;C3;C4;C5	Something's wrong in production: find the errors, check the numbers, see what changed recently in the code, open a ticket, and warn the team.
+H47	n4+	C1;C2;C3;C4;C5	Find arXiv papers on dense retrieval, get BibTeX entries from DBLP, write notes in Obsidian, make Anki cards from the key ideas, and add a Google Task to read them.
+H48	n4+	C1;C2;C3;C4;C5	A customer says they were charged twice. Find the charge in Stripe, refund the duplicate, check their HubSpot contact, email an apology, and add a follow-up to Todoist.
+H49	n4+	C1;C2;C3;C4;C5	I want to turn that talk I watched on YouTube into a short narrated slideshow video and get a link I can share.
+H50	n4+	C1;C2;C3;C4;C5	Query last month's refunds from our Snowflake warehouse, chart them by day with QuickChart, upload the chart to Gyazo, send the link on Telegram, and create a ClickUp review task.

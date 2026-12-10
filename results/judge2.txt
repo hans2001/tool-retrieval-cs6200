@@ -1,0 +1,47 @@
+judge 1 labels 1180, judge 2 labels 1180, overlap 1180, missing in judge 2 0
+  0/1/2                agreement 0.908  chance 0.606  kappa 0.765
+  needed? (2 vs 0/1)   agreement 0.974  chance 0.784  kappa 0.879
+  useful? (1/2 vs 0)   agreement 0.934  chance 0.635  kappa 0.819
+  0/1/2 linear-weighted agreement 0.954  chance 0.709  kappa 0.841
+  confusion (rows judge 1, cols judge 2): 0->0:858  0->1:61  0->2:0  1->0:17  1->1:83  1->2:29  2->0:0  2->1:2  2->2:130
+  both say 2: 130; same ability on 130
+
+capR@10 (25 queries) under each label set:
+  run                       draft   judge2   strict  lenient
+  bm25_base                  0.60     0.66     0.60     0.66
+  bm25_stem                  0.60     0.64     0.60     0.64
+  bm25_stem_srv              0.62     0.68     0.62     0.68
+  bm25_srv_cap               0.56     0.60     0.56     0.60
+  dense                      0.54     0.64     0.54     0.64
+  dense_srv                  0.60     0.62     0.60     0.62
+  hybrid                     0.62     0.64     0.62     0.64
+  hybrid_cap                 0.62     0.64     0.62     0.64
+  bm25_thes                  0.76     0.80     0.76     0.80
+  bm25_rm3                   0.50     0.56     0.50     0.56
+  decomp_bm25_blind          0.90     0.98     0.90     0.98
+  decomp_hybrid_blind        0.94     0.98     0.94     0.98
+  decomp_whole_blind         0.84     0.86     0.84     0.86
+
+paired tests (diff, wins/losses, p):
+  draft    decomp_hybrid_blind  vs bm25_base      +0.34  11/1  p=0.0028
+  draft    decomp_hybrid_blind  vs hybrid         +0.32  12/1  p=0.0068
+  draft    decomp_whole_blind   vs hybrid         +0.22  7/0  p=0.0162
+  draft    bm25_stem_srv        vs bm25_base      +0.02  3/4  p=1.0000
+  draft    hybrid               vs bm25_base      +0.02  4/4  p=1.0000
+  judge2   decomp_hybrid_blind  vs bm25_base      +0.32  10/1  p=0.0048
+  judge2   decomp_hybrid_blind  vs hybrid         +0.34  11/0  p=0.0011
+  judge2   decomp_whole_blind   vs hybrid         +0.22  7/0  p=0.0162
+  judge2   bm25_stem_srv        vs bm25_base      +0.02  3/4  p=1.0000
+  judge2   hybrid               vs bm25_base      -0.02  2/4  p=1.0000
+  strict   decomp_hybrid_blind  vs bm25_base      +0.34  11/1  p=0.0028
+  strict   decomp_hybrid_blind  vs hybrid         +0.32  12/1  p=0.0068
+  strict   decomp_whole_blind   vs hybrid         +0.22  7/0  p=0.0162
+  strict   bm25_stem_srv        vs bm25_base      +0.02  3/4  p=1.0000
+  strict   hybrid               vs bm25_base      +0.02  4/4  p=1.0000
+  lenient  decomp_hybrid_blind  vs bm25_base      +0.32  10/1  p=0.0048
+  lenient  decomp_hybrid_blind  vs hybrid         +0.34  11/0  p=0.0011
+  lenient  decomp_whole_blind   vs hybrid         +0.22  7/0  p=0.0162
+  lenient  bm25_stem_srv        vs bm25_base      +0.02  3/4  p=1.0000
+  lenient  hybrid               vs bm25_base      -0.02  2/4  p=1.0000
+
+15 decisive disagreements -> data/judge2/DISAGREE_decisive.md

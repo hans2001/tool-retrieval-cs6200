@@ -1,0 +1,121 @@
+# qid	sub-query   (BLIND LLM decomposition of the held-out set: Claude Haiku in a fresh context saw only the 50 request texts + the prompt)
+H01	post a tweet on X
+H01	create a changelog link
+H02	order pizza delivery
+H03	request a ride pickup
+H04	create a Notion page
+H04	add checklist to a Notion page
+H05	play a Spotify playlist
+H05	set playback volume
+H06	file a tax return
+H07	search round-trip flights
+H07	book a flight
+H08	send a WhatsApp message
+H09	purge CDN cache
+H09	get CDN performance metrics
+H10	trigger a Jenkins build job
+H10	get Jenkins build status
+H11	get weather forecast
+H12	get current time in a timezone
+H13	list failed data pipeline jobs
+H13	get pipeline run logs
+H14	create a Linear issue
+H14	add issue to team backlog
+H15	create a Todoist task
+H15	set a reminder
+H16	search large cryptocurrency transfers
+H17	search arXiv papers
+H18	create a bar chart image
+H19	get national park alerts
+H19	list road closures
+H20	list running Docker containers
+H21	get CircleCI pipeline failure logs
+H21	create a Linear issue
+H22	find free calendar slot
+H22	create a calendar event
+H23	search error logs
+H23	send a Slack message
+H24	scrape a web page
+H24	create Airtable records
+H25	get company revenue financials
+H25	create a line chart
+H26	summarize a web article
+H26	create a note
+H27	query a Postgres database
+H27	write rows to Google Sheets
+H28	translate text
+H28	send an email
+H29	get public transit route
+H29	get weather forecast
+H30	list Stripe subscriptions
+H30	send a Slack message
+H31	list Kubernetes pods
+H31	get pod logs
+H31	create a Jira issue
+H32	search nearby restaurants
+H32	get walking directions
+H32	create a calendar event
+H33	query server metrics
+H33	search logs
+H33	send a push notification
+H34	get earnings call transcript
+H34	get stock prices
+H34	create an Obsidian note
+H35	read a PDF from S3
+H35	extract text from a document
+H35	create Anki flashcards
+H36	take a screenshot of a web page
+H36	create a shareable link
+H36	send a message
+H37	get GitHub Actions run logs
+H37	post a Slack message
+H38	search Airbnb listings
+H38	get weather forecast
+H38	create a calendar event
+H39	get cloud billing cost report
+H39	create a document
+H40	search web articles
+H40	extract page text
+H40	save a memory note
+H41	list Shopify orders
+H41	calculate sum of values
+H41	write rows to Google Sheets
+H41	send an email
+H42	read Slack channel messages
+H42	create a Linear issue
+H42	reply in a Slack thread
+H42	create a Todoist task
+H43	search hotels
+H43	get travel distance between places
+H43	search attractions
+H43	create a document
+H44	take a webpage screenshot
+H44	scrape page text
+H44	read Airtable records
+H44	send a Telegram message
+H45	get Strava activities
+H45	compute average pace
+H45	create a chart
+H45	create an Obsidian note
+H46	search error logs
+H46	query metrics
+H46	list recent code commits
+H46	create a ticket
+H46	send a team message
+H47	search arXiv papers
+H47	get BibTeX citation
+H47	create an Obsidian note
+H47	create Anki cards
+H47	create a Google Task
+H48	search Stripe charges
+H48	create a refund
+H48	get HubSpot contact
+H48	send an email
+H48	create a Todoist task
+H49	create a slideshow video
+H49	generate a shareable link
+H50	query a Snowflake database
+H50	create a chart
+H50	upload an image
+H50	send a Telegram message
+H50	create a ClickUp task

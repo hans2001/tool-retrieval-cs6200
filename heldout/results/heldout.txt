@@ -1,0 +1,79 @@
+labels: judge A 2193, judge B 2193, union 2193, adjudicated 0
+  A vs B 0/1/2                agreement 0.954  chance 0.679  kappa 0.857
+  A vs B needed? (2 vs 0/1)   agreement 0.989  chance 0.855  kappa 0.921
+  rows where A and B disagree on needed?/ability: 26
+
+answerable 40 (by number of abilities: [('n1', 10), ('n2', 10), ('n3', 10), ('n4+', 10)]), no-tool 10: ['H01', 'H02', 'H03', 'H04', 'H05', 'H06', 'H07', 'H08', 'H09', 'H10']
+  note H36: no pooled tool judged needed for ['C2', 'C3']
+  note H37: no pooled tool judged needed for ['C2']
+  note H39: no pooled tool judged needed for ['C2']
+  note H41: no pooled tool judged needed for ['C4']
+  note H42: no pooled tool judged needed for ['C4']
+  note H44: no pooled tool judged needed for ['C3', 'C4']
+  note H45: no pooled tool judged needed for ['C1', 'C2']
+  note H48: no pooled tool judged needed for ['C3', 'C4', 'C5']
+  note H49: no pooled tool judged needed for ['C2', 'C5']
+  note H50: no pooled tool judged needed for ['C4']
+
+=== FINAL labels: capability recall@10 on 40 answerable held-out requests ===
+run                       all     n1     n2     n3    n4+   p vs BM25
+bm25_base               0.513  0.700  0.550  0.467  0.335   
+bm25_stem               0.520  0.700  0.550  0.500  0.330   0.7494
+bm25_stem_srv           0.502  0.800  0.450  0.467  0.290   0.8165
+bm25_srv_cap            0.418  0.600  0.400  0.367  0.305   0.0317
+dense                   0.470  0.800  0.450  0.367  0.265   0.5497
+dense_srv               0.615  1.000  0.550  0.567  0.345   0.1054
+hybrid                  0.558  0.800  0.550  0.533  0.350   0.2445
+hybrid_cap              0.545  0.800  0.450  0.500  0.430   0.5105
+bm25_thes               0.541  0.700  0.550  0.533  0.380   0.3417
+bm25_rm3                0.418  0.600  0.400  0.367  0.305   0.0295
+decomp_bm25_blind       0.610  0.800  0.750  0.533  0.355   0.1121
+decomp_hybrid_blind     0.708  1.000  0.850  0.567  0.415   0.0019
+decomp_whole_blind      0.745  1.000  0.850  0.667  0.465   0.0004
+(Bonferroni threshold for 13 comparisons: 0.0038)
+
+[final] primary comparisons (diff, 95% bootstrap CI, better/worse, p):
+  decomp_hybrid_blind  vs hybrid     +0.150 [+0.053, +0.254]  14/4  p=0.0057
+  decomp_whole_blind   vs hybrid     +0.187 [+0.102, +0.284]  14/0  p=0.0001
+  decomp_hybrid_blind  vs bm25_base  +0.195 [+0.085, +0.313]  16/5  p=0.0019
+  bm25_stem_srv        vs bm25_base  -0.011 [-0.086, +0.070]  6/9  p=0.8165
+  hybrid               vs bm25_base  +0.045 [-0.023, +0.122]  8/4  p=0.2445
+
+[judgeA] primary comparisons (diff, 95% bootstrap CI, better/worse, p):
+  decomp_hybrid_blind  vs hybrid     +0.146 [+0.051, +0.250]  14/4  p=0.0067
+  decomp_whole_blind   vs hybrid     +0.179 [+0.092, +0.277]  13/0  p=0.0002
+  decomp_hybrid_blind  vs bm25_base  +0.195 [+0.088, +0.310]  17/5  p=0.0014
+  bm25_stem_srv        vs bm25_base  -0.010 [-0.083, +0.070]  5/8  p=0.8357
+  hybrid               vs bm25_base  +0.049 [-0.020, +0.126]  8/4  p=0.2132
+
+[judgeB] primary comparisons (diff, 95% bootstrap CI, better/worse, p):
+  decomp_hybrid_blind  vs hybrid     +0.162 [+0.057, +0.275]  15/5  p=0.0061
+  decomp_whole_blind   vs hybrid     +0.212 [+0.117, +0.316]  15/0  p=0.0000
+  decomp_hybrid_blind  vs bm25_base  +0.224 [+0.106, +0.349]  17/5  p=0.0009
+  bm25_stem_srv        vs bm25_base  +0.010 [-0.063, +0.091]  7/8  p=0.8328
+  hybrid               vs bm25_base  +0.062 [-0.008, +0.139]  10/4  p=0.1131
+
+[strict] primary comparisons (diff, 95% bootstrap CI, better/worse, p):
+  decomp_hybrid_blind  vs hybrid     +0.141 [+0.046, +0.245]  13/4  p=0.0086
+  decomp_whole_blind   vs hybrid     +0.179 [+0.092, +0.277]  13/0  p=0.0002
+  decomp_hybrid_blind  vs bm25_base  +0.195 [+0.085, +0.313]  16/5  p=0.0019
+  bm25_stem_srv        vs bm25_base  -0.011 [-0.086, +0.070]  6/9  p=0.8165
+  hybrid               vs bm25_base  +0.054 [-0.016, +0.131]  9/4  p=0.1674
+
+[lenient] primary comparisons (diff, 95% bootstrap CI, better/worse, p):
+  decomp_hybrid_blind  vs hybrid     +0.159 [+0.054, +0.271]  15/5  p=0.0071
+  decomp_whole_blind   vs hybrid     +0.204 [+0.110, +0.308]  14/0  p=0.0001
+  decomp_hybrid_blind  vs bm25_base  +0.216 [+0.102, +0.338]  18/5  p=0.0008
+  bm25_stem_srv        vs bm25_base  +0.011 [-0.060, +0.090]  6/7  p=0.8050
+  hybrid               vs bm25_base  +0.057 [-0.013, +0.135]  9/4  p=0.1466
+
+=== No-tool requests (10): can the top-1 score tell them apart from answerable ones? ===
+  bm25_base      AUROC 0.818  (mean top-1 answerable 20.104, no-tool 14.067)
+  bm25_stem_srv  AUROC 0.882  (mean top-1 answerable 23.092, no-tool 13.989)
+  dense          AUROC 0.730  (mean top-1 answerable 0.678, no-tool 0.621)
+  dense_srv      AUROC 0.757  (mean top-1 answerable 0.656, no-tool 0.587)
+  RRF runs (hybrid, split, split+whole) keep only ranks (score = f(rank)), so their top-1 score is the same for every request: they cannot abstain by score. Every system returns 10 tools for every no-tool request.
+
+=== Reviewer check: vs the strongest whole-request system on held-out (dense_srv), not pre-registered ===
+decomp_whole_blind vs dense_srv: +0.130 [+0.061, +0.209] better/worse 11/0 p=0.0007
+decomp_hybrid_blind vs dense_srv: +0.092 [+0.002, +0.182] better/worse 14/5 p=0.0580

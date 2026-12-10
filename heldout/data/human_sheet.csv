@@ -1,0 +1,101 @@
+row,request_id,tool_id,server,tool,your_rel,your_cap
+1,H23,s305_t02,Slack,slack_reply_to_thread,2,C2
+2,H13,s235_t02,Redis,delete,0,-
+3,H14,s007_t13,Astra DB,OpenBrowser,0,-
+4,H26,s067_t00,Rember,create_flashcards,2,C2
+5,H24,s032_t01,Firecrawl,firecrawl_batch_scrape,2,C1
+6,H14,s187_t00,Linear (Go),linear_create_issue,2,C1
+7,H43,s194_t00,mcp-local-rag,rag_search,2,C3
+8,H38,s287_t00,mcp_weather,get_weather,1,C2
+9,H32,s156_t04,Google Calendar,find_free_time,1,C3
+10,H02,s274_t14,"Virtual location (Google Street View,etc.)",post_sns_writer,0,-
+11,H15,s022_t02,Dart,create_task,1,C1
+12,H12,s307_t01,Time,convert_time,2,C1
+13,H42,s037_t41,Graphlit,Slack,1,C3
+14,H23,s245_t46,ServiceNow,update_article,0,-
+15,H38,s083_t45,Airflow,Get Dataset Events,0,-
+16,H29,s071_t02,SingleStore,organization_info,0,-
+17,H24,s198_t03,Markdownify,webpage-to-markdown,1,C1
+18,H25,s283_t02,Xero-mcp-server,create_contacts,0,-
+19,H48,s255_t05,Stripe,refund_create,2,C2
+20,H09,s114_t39,CoinMarketCap,cryptoPricePerformanceStatsLatest,0,-
+21,H34,s031_t04,Financial Datasets,get_historical_stock_prices,2,C2
+22,H46,s066_t05,Raygun,get_error_group,1,C1
+23,H40,s292_t00,Fetch,fetch,1,C2
+24,H29,s076_t02,Tinybird,get-data-source,0,-
+25,H49,s224_t01,Placid.app,placid_generate_video,1,C4
+26,H32,s002_t00,Alibaba Cloud AnalyticDB for MySQL,execute_sql,0,-
+27,H39,s107_t42,ClickUp,create_document_pages,2,C3
+28,H17,s259_t01,Tavily search,tavily_answer_search,1,C1
+29,H24,s032_t00,Firecrawl,firecrawl_scrape,2,C1
+30,H40,s064_t00,Qdrant,qdrant-store,1,C3
+31,H38,s081_t00,Airbnb,airbnb_search,2,C1
+32,H12,s185_t04,lsp-mcp,close_document,0,-
+33,H06,s244_t00,SEC EDGAR,get_submissions,0,-
+34,H10,s013_t04,Bitrise,delete_app,0,-
+35,H36,s037_t40,Graphlit,Screenshot Page,2,C1
+36,H40,s028_t00,Exa,web_search_exa,2,C1
+37,H44,s032_t01,Firecrawl,firecrawl_batch_scrape,2,C2
+38,H44,s145_t00,FireCrawl,firecrawl_scrape,2,C2
+39,H39,s201_t14,Monday.com,monday-create-doc,2,C3
+40,H40,s242_t00,scrapling-fetch,s-fetch-page,1,C2
+41,H30,s037_t41,Graphlit,Slack,1,C2
+42,H30,s248_t01,Slack,channels_list,1,C2
+43,H25,s244_t02,SEC EDGAR,get_company_facts,2,C1
+44,H32,s274_t01,"Virtual location (Google Street View,etc.)",get_traveler_location,1,C1
+45,H35,s085_t01,Anki,add_card,2,C3
+46,H42,s305_t02,Slack,slack_reply_to_thread,2,C3
+47,H46,s205_t02,NS Travel Information,Service Updates,0,-
+48,H44,s041_t04,Hyperbrowser,browser_use_agent,0,-
+49,H18,s231_t00,QuickChart,generate_chart,2,C1
+50,H09,s069_t00,ScreenshotOne,render-website-screenshot,0,-
+51,H33,s120_t07,Datadog,get-incidents,1,C1
+52,H49,s286_t01,YouTube,transcripts.getTranscript,2,C1
+53,H40,s145_t03,FireCrawl,firecrawl_search,1,C1
+54,H45,s173_t01,Inoyu,update_my_profile,0,-
+55,H42,s305_t00,Slack,slack_list_channels,1,C1
+56,H22,s088_t01,Apple Calendar,Smart Schedule Management & Availability,1,C1
+57,H39,s219_t03,Outline,Create a New Document,2,C3
+58,H30,s305_t04,Slack,slack_get_channel_history,1,C2
+59,H41,s246_t05,Shopify,get-orders,2,C1
+60,H33,s036_t15,Grafana,query_loki_logs,2,C2
+61,H44,s301_t06,Puppeteer,puppeteer_evaluate,1,C2
+62,H05,s122_t13,DaVinci Resolve,list_media_pool_clips,0,-
+63,H45,s210_t04,obsidian-mcp,move-note,1,C4
+64,H22,s156_t01,Google Calendar,create_event,2,C2
+65,H39,s094_t00,AWS Cost Explorer,get_ec2_spend_last_day,1,C2
+66,H31,s091_t02,Atlassian,jira_create_issue,2,C3
+67,H16,s114_t36,CoinMarketCap,cryptoTrendingMostVisited,0,-
+68,H43,s268_t02,Travel Planner,calculateRoute,2,C2
+69,H17,s241_t00,Scholarly,search-arxiv,2,C1
+70,H50,s107_t01,ClickUp,create_task,2,C5
+71,H46,s131_t00,Discord,send-message,2,C5
+72,H48,s168_t06,HubSpot,hubspot_search_data,1,C3
+73,H13,s077_t17,Unstructured,get_job_info,1,C1
+74,H47,s210_t01,obsidian-mcp,create-note,2,C3
+75,H45,s072_t02,StarRocks,query_and_plotly_chart,1,C3
+76,H09,s143_t03,Fetch,fetch_markdown,0,-
+77,H01,s037_t44,Graphlit,Twitter/X,1,C1
+78,H29,s287_t00,mcp_weather,get_weather,1,C2
+79,H24,s145_t03,FireCrawl,firecrawl_search,1,C1
+80,H35,s135_t05,DPLP,export_bibtex,0,-
+81,H46,s109_t02,code-executor,check_installed_packages,0,-
+82,H12,s287_t02,mcp_weather,get_current_datetime,1,C1
+83,H29,s013_t19,Bitrise,get_artifact,0,-
+84,H35,s198_t01,Markdownify,pdf-to-markdown,2,C2
+85,H43,s201_t15,Monday.com,monday-add-doc-block,2,C4
+86,H16,s114_t44,CoinMarketCap,contentLatest,1,C1
+87,H33,s120_t09,Datadog,aggregate-logs,2,C2
+88,H28,s150_t01,Gmail,draft_email,1,C2
+89,H46,s066_t21,Raygun,get_error_metrics_time_series,2,C2
+90,H15,s235_t00,Redis,set,0,-
+91,H27,s284_t00,XiYan,get_data,1,C1
+92,H11,s216_t05,OpenDota,get_hero_stats,0,-
+93,H31,s182_t08,Kubernetes and OpenShift,pods_log,2,C2
+94,H45,s231_t01,QuickChart,download_chart,2,C3
+95,H35,s096_t02,AWS S3,GetObject,2,C1
+96,H32,s298_t06,Google Maps,maps_directions,2,C2
+97,H33,s105_t02,Chess.com,is_player_online,0,-
+98,H19,s036_t21,Grafana,list_oncall_schedules,0,-
+99,H45,s231_t00,QuickChart,generate_chart,2,C3
+100,H44,s041_t00,Hyperbrowser,scrape_webpage,2,C1

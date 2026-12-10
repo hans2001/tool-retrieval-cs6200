@@ -1,0 +1,10 @@
+ToolLens (300 sampled requests, 464 tools)
+  mean overlap 0.272; split gain vs overlap: Spearman rho -0.295 (p = 0.0000)
+  split gain by overlap tercile (low, mid, high): -0.058 -0.079 -0.187
+  needed tools sharing a tool/API-name word with the request: 267/798 = 33.5%
+  tool text words: indexed text median 37, description only median 8
+  under-splitting: 1.92 sub-queries vs 2.66 needed tools per request; split gain when #sub-queries >= #needed tools -0.107 (n = 101), when fewer -0.107 (n = 199)
+MCP development set (25 requests, 2797 tools)
+  mean overlap 0.349; split gain: low-overlap half +0.536 (n = 14), high-overlap half +0.045 (n = 11)
+  needed tools sharing a tool-name word with the request: 51/132 = 38.6%
+  tool text words: indexed text median 9, description only median 7

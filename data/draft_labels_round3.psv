@@ -1,0 +1,112 @@
+# qid | server | tool | draft_rel | cap | reason   (DRAFT by Claude 2026-12-02 from the Q11-Q25 narratives; every pooled tool not listed = draft 0)
+Q11 | Lara Translate | translate | 2 | C1 | translates text
+Q12 | AWS Cost Explorer | get_detailed_breakdown_by_day | 2 | C1 | AWS cost by day, region, service
+Q12 | AWS | Analyze and Visualize Costs | 2 | C1 | AWS cost analysis
+Q12 | AWS | Query Cost Data with Natural Language | 2 | C1 | AWS cost data
+Q12 | AWS | Generate Cost Reports and Insights | 2 | C1 | AWS cost reports
+Q12 | AWS Cost Explorer | get_ec2_spend_last_day | 1 | C1 | EC2 only, previous day only
+Q13 | Google Maps | maps_directions | 2 | C1 | directions between points
+Q13 | AWS | Calculate Routes Between Locations | 2 | C1 | turn-by-turn routes
+Q13 | Travel Planner | calculateRoute | 2 | C1 | route between two locations
+Q13 | NS Travel Information | Journey Planning | 1 | C1 | train routes in the Netherlands: wrong mode and country
+Q14 | Kubernetes and OpenShift | pods_list | 2 | C1 | lists pods with status
+Q14 | Kubernetes and OpenShift | pods_list_in_namespace | 2 | C1 | lists pods with status
+Q14 | mcp-k8s-go | List Kubernetes pods | 2 | C1 | lists pods
+Q14 | mcp-k8s-go | List and get any Kubernetes resources | 2 | C1 | lists pods and other resources
+Q14 | Kubernetes and OpenShift | pods_get | 1 | C1 | one pod by name
+Q14 | Kubernetes and OpenShift | pods_log | 1 | C1 | explains a crash, does not find the pod
+Q14 | mcp-k8s-go | Get Kubernetes pod logs | 1 | C1 | explains a crash, does not find the pod
+Q14 | Kubernetes and OpenShift | events_list | 1 | C1 | events show crash loops
+Q14 | mcp-k8s-go | Get Kubernetes events | 1 | C1 | events show crash loops
+Q14 | Kubernetes and OpenShift | resources_list | 1 | C1 | generic resource list
+Q14 | Multicluster-MCP-Sever | Access resources across multiple Kubernetes clusters | 1 | C1 | generic multi-cluster access
+Q15 | Markdownify | pdf-to-markdown | 2 | C1 | PDF to markdown
+Q15 | Rquest | get_stored_response_with_markdown | 1 | C1 | converts PDF responses it fetched itself
+Q15 | Exa | crawling | 1 | C1 | reads PDFs by URL only
+Q16 | CircleCI | get_build_failure_logs | 2 | C1 | CI failure logs
+Q16 | CircleCI | get_latest_pipeline_status | 2 | C1 | CI status
+Q16 | Bitrise | get_build_log | 2 | C1 | CI build log
+Q16 | Bitrise | get_build | 2 | C1 | CI build status
+Q16 | Bitrise | list_pipelines | 1 | C1 | lists runs, no failure details
+Q16 | GitHub | get_pull_request_status | 1 | C1 | CI checks, but only for a PR
+Q16 | GitHub | create_pull_request | 2 | C2 | creates a PR
+Q16 | GitLab | create_merge_request | 2 | C2 | creates a merge request
+Q17 | Google Calendar | find_free_time | 2 | C1 | free slots
+Q17 | Apple Calendar | Smart Schedule Management & Availability | 2 | C1 | finds available slots
+Q17 | Google Calendar | list_events | 1 | C1 | free time can be inferred
+Q17 | Gmail | send_email | 2 | C2 | sends email
+Q17 | Gmail Headless | send_email | 2 | C2 | sends email
+Q17 | Gmail | draft_email | 1 | C2 | drafts, does not send
+Q17 | Google Calendar | create_event | 1 | C2 | sends an invite, not an email
+Q17 | Apple Calendar | Event Creation | 1 | C2 | creates an event, not an email
+Q18 | Financial Datasets | get_current_crypto_price | 2 | C1 | current crypto price
+Q18 | CoinMarketCap | cryptoQuotesLatest | 2 | C1 | latest crypto quote
+Q18 | CoinMarketCap | priceConversion | 1 | C1 | 1 BTC to USD gives the price indirectly
+Q18 | CoinMarketCap | cryptoPricePerformanceStatsLatest | 1 | C1 | price stats, not the spot price
+Q18 | Financial Datasets | get_crypto_prices | 1 | C1 | historical prices
+Q18 | Financial Datasets | get_historical_crypto_prices | 1 | C1 | historical prices
+Q18 | Hyperliquid | get_all_mids | 1 | C1 | mid prices on one exchange
+Q18 | Discord | send-message | 2 | C2 | posts to a channel
+Q18 | Discord | send_message | 2 | C2 | posts to a channel
+Q18 | Discord | send_webhook_message | 2 | C2 | posts to a channel via webhook
+Q18 | Discord | find_channel | 1 | C2 | finds the channel id, sends nothing
+Q18 | Discord | list_channels | 1 | C2 | finds the channel id, sends nothing
+Q19 | Exa | crawling | 2 | C1 | page content by URL
+Q19 | Firecrawl | firecrawl_scrape | 2 | C1 | page content by URL
+Q19 | FireCrawl | firecrawl_scrape | 2 | C1 | page content by URL
+Q19 | Hyperbrowser | scrape_webpage | 2 | C1 | page content by URL
+Q19 | Fetch | fetch | 2 | C1 | page content by URL
+Q19 | Fetch | fetch_markdown | 2 | C1 | page content as markdown
+Q19 | Fetch | fetch_html | 2 | C1 | page content as HTML
+Q19 | Fetch | fetch_txt | 2 | C1 | page content as text
+Q19 | Markdownify | webpage-to-markdown | 2 | C1 | page content as markdown
+Q19 | scrapling-fetch | s-fetch-page | 2 | C1 | page content by URL
+Q19 | SearXNG | web_url_read | 2 | C1 | page content by URL
+Q19 | Google Custom Search | read_webpage | 2 | C1 | page content by URL
+Q19 | Firecrawl | firecrawl_batch_scrape | 1 | C1 | batch of URLs
+Q19 | FireCrawl | firecrawl_batch_scrape | 1 | C1 | batch of URLs
+Q19 | Graphlit | Web Pages | 1 | C1 | ingests into Graphlit, does not return content
+Q19 | Graphlit | Web Crawling | 1 | C1 | ingests into Graphlit, does not return content
+Q19 | obsidian-mcp | create-note | 2 | C2 | creates an Obsidian note
+Q19 | obsidian-mcp | edit-note | 2 | C2 | writes into an Obsidian note
+Q19 | Basic Memory | write_note | 1 | C2 | another notes app
+Q20 | Stripe | createInvoice | 2 | C1 | creates a Stripe invoice
+Q20 | Stripe | createInvoiceItem | 1 | C1 | line item, not the invoice
+Q20 | Stripe | finalizeInvoice | 1 | C1 | finalizes an existing invoice
+Q20 | Stripe | listCustomers | 1 | C1 | finds the customer id
+Q20 | Xero | create-invoice | 1 | C1 | another billing system
+Q20 | Todoist | todoist_create_task | 2 | C2 | creates a task
+Q20 | TickTick | create_task | 2 | C2 | creates a task
+Q20 | ClickUp | create_task | 2 | C2 | creates a task
+Q20 | Dart | create_task | 2 | C2 | creates a task
+Q20 | ClickUp | create_bulk_tasks | 1 | C2 | bulk create
+Q21 | Sentry | get_sentry_issue | 2 | C1 | reads Sentry issues (by id; cannot list new ones)
+Q21 | Sentry | sentry-issue | 2 | C1 | reads Sentry issues (by id; cannot list new ones)
+Q21 | Raygun | list_error_groups | 1 | C1 | another error tracker
+Q21 | Raygun | get_error_group | 1 | C1 | another error tracker
+Q21 | Linear | linear_create_issue | 2 | C2 | creates a Linear issue
+Q21 | Linear (Go) | linear_create_issue | 2 | C2 | creates a Linear issue
+Q21 | GitHub | create_issue | 1 | C2 | another issue tracker
+Q21 | GitLab | create_issue | 1 | C2 | another issue tracker
+Q21 | Gitee | create_issue | 1 | C2 | another issue tracker
+Q21 | Atlassian | jira_create_issue | 1 | C2 | another issue tracker
+Q22 | Grafana | find_slow_requests | 2 | C1 | finds slow requests in traces
+Q22 | Dynatrace | list_problems | 2 | C1 | detected service problems
+Q22 | Dynatrace | execute_dql | 2 | C1 | queries logs and metrics
+Q22 | Azure | Query logs using KQL | 1 | C1 | logs, only if hosted on Azure
+Q23 | Airbnb | airbnb_search | 2 | C1 | searches lodging
+Q23 | Airbnb | airbnb_listing_details | 1 | C1 | details of a known listing
+Q23 | MCP Toolbox for Databases | search-hotels-by-name | 1 | C1 | needs the hotel name
+Q23 | mcp_weather | get_weather_by_datetime_range | 2 | C2 | forecast for city and dates
+Q23 | mcp_weather | get_weather | 1 | C2 | current weather only
+Q24 | Xero | list-profit-and-loss | 2 | C1 | own P&L
+Q24 | Xero | list-trial-balance | 2 | C1 | own balances
+Q24 | Xero-mcp-server | list_bank_transactions | 2 | C1 | own transactions
+Q24 | Ramp | load_transactions | 2 | C1 | own card transactions
+Q24 | Stripe | retrieveBalance | 1 | C1 | Stripe balance only
+Q25 | EverArt | generate_image | 2 | C1 | generates images
+Q25 | AWS | Text-Based Image Generation | 2 | C1 | generates images
+Q25 | AWS | Color-Guided Image Generation | 2 | C1 | generates images
+Q25 | HuggingFace Spaces | use shuttle-jaguar | 2 | C1 | image model (its description does not say so)
+Q25 | Placid.app | placid_generate_image | 1 | C1 | template-based marketing images
+Q25 | Graphlit | Publish as Image (OpenAI Image Generation) | 1 | C1 | renders existing content as an image

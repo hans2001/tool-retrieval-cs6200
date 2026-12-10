@@ -1,0 +1,28 @@
+ToolLens test sample: 300 queries, 464 tools; needed tools per query [(1, 26), (2, 50), (3, 224)]
+run               R@10  COMP@10  nDCG@10
+bm25             0.368    0.120    0.328
+dense            0.423    0.177    0.356
+hybrid           0.466    0.190    0.403
+decomp_bm25      0.267    0.100    0.213
+decomp_dense     0.357    0.143    0.272
+decomp_hybrid    0.359    0.147    0.276
+decomp_whole     0.464    0.200    0.370
+
+split vs whole request (paired randomization test, 100k; bootstrap 95% CI of the difference):
+  decomp_bm25    vs bm25    R@10     -0.101  CI [-0.137, -0.066]  W/L 40/104  p 0.0000
+  decomp_bm25    vs bm25    COMP@10  -0.020  CI [-0.047, +0.007]  W/L 6/12  p 0.2392
+  decomp_dense   vs dense   R@10     -0.066  CI [-0.099, -0.033]  W/L 46/89  p 0.0001
+  decomp_dense   vs dense   COMP@10  -0.033  CI [-0.060, -0.007]  W/L 4/14  p 0.0311
+  decomp_hybrid  vs hybrid  R@10     -0.107  CI [-0.136, -0.078]  W/L 26/106  p 0.0000
+  decomp_hybrid  vs hybrid  COMP@10  -0.043  CI [-0.073, -0.017]  W/L 4/17  p 0.0070
+  decomp_hybrid  vs bm25    R@10     -0.009  CI [-0.042, +0.023]  W/L 63/77  p 0.5917
+  decomp_hybrid  vs bm25    COMP@10  +0.027  CI [+0.000, +0.057]  W/L 14/6  p 0.1163
+  decomp_whole   vs hybrid  R@10     -0.002  CI [-0.026, +0.022]  W/L 39/43  p 0.9245
+  decomp_whole   vs hybrid  COMP@10  +0.010  CI [-0.017, +0.040]  W/L 11/8  p 0.6466
+
+R@10 by number of needed tools (whole request -> split, hybrid):
+  1 tool(s), n= 26: 0.692 -> 0.654
+  2 tool(s), n= 50: 0.650 -> 0.600
+  3 tool(s), n=224: 0.399 -> 0.271
+
+sub-queries per request: mean 1.92, distribution [(1, 70), (2, 185), (3, 44), (4, 1)]

@@ -1,0 +1,23 @@
+# qid	tool_id	draft_rel	cap	reason   (DRAFT by Claude from the narratives, 2026-12-02; Hans must check. Every pooled tool not listed here = draft 0)
+Q03	s011_t08	1	C1	Azure Database for PostgreSQL table list: only if the DB is on Azure (same rule as Neon/Heroku)
+Q04	s037_t38	2	C1	web search
+Q04	s164_t13	2	C1	web search
+Q04	s289_t00	2	C1	web search
+Q04	s243_t00	2	C1	web search
+Q04	s259_t00	2	C1	web search
+Q04	s259_t01	2	C1	web search with answers
+Q04	s028_t00	2	C1	web search
+Q04	s243_t01	1	C1	reads a result URL, does not search
+Q05	s058_t10	1	C1	general research agent, may find papers
+Q05	s032_t06	1	C1	deep web research, may find papers
+Q05	s145_t06	1	C1	deep web research, may find papers
+Q06	s305_t02	1	C2	posts to Slack, but only as a thread reply
+Q08	s156_t02	1	C2	updates an existing event, cannot add
+Q08	s156_t04	1	C2	shows free time, cannot add (same rule as Apple Smart Schedule)
+Q09	s037_t40	1	C1	screenshots a web page but ingests it into Graphlit
+Q09	s301_t01	2	C1	browser screenshot
+Q09	s301_t00	1	C1	needed to open the page before the screenshot
+Q10	s299_t07	2	C1	searches the agent's memory graph
+Q10	s299_t06	2	C1	reads the whole memory graph
+Q10	s299_t08	1	C1	needs the node name
+Q10	s014_t05	1	C1	asks AI over a team Box hub, needs the hub id

@@ -1,0 +1,42 @@
+# qid	sub-query   (BLIND LLM decomposition, 2026-12-08: Claude Haiku 5.5 in a fresh context saw ONLY the 25 query texts + the prompt in data/decomp.tsv; no narratives, abilities, corpus or results)
+Q01	search drive files by name and modified date
+Q02	get weather forecast for a city by date
+Q03	list tables in a postgres database
+Q04	search the web for recent news articles
+Q05	search academic papers by topic
+Q06	create a bug report issue
+Q06	send a message to a slack channel
+Q07	run a sql query against a database
+Q07	create a spreadsheet and write rows of data
+Q08	search or list recent emails from a sender
+Q08	create a calendar event
+Q09	take a screenshot of a web page
+Q09	post a message with an image to a team chat channel
+Q10	search meeting notes or memory for past decisions
+Q11	translate text to a target language
+Q12	get cloud cost and billing report for a time period
+Q13	get driving directions between two locations
+Q14	list kubernetes pods with status by namespace
+Q15	convert pdf document to markdown text
+Q16	get CI build logs or failed job details
+Q16	create a pull request with a code change
+Q17	find free busy time slots on a calendar
+Q17	create a calendar event invitation
+Q17	send an email to a recipient
+Q18	get current cryptocurrency price
+Q18	send a message to a discord channel
+Q19	fetch and extract readable content from a web page url
+Q19	create a note in an obsidian vault
+Q20	create an invoice for a customer
+Q20	create a task in a todo list
+Q21	list recent error issues in sentry
+Q21	create a linear issue
+Q22	check website uptime and response time
+Q22	query application performance monitoring metrics
+Q23	search flights by route and date
+Q23	search hotels by city and dates
+Q23	get weather forecast for a city
+Q24	get account balances and transactions for a period
+Q24	get expense summary by category
+Q25	search stock photos by keyword
+Q25	generate an image from a text prompt

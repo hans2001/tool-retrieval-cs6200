@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# not redistributed (see README): corpus, raw data, embeddings, ToolLens
+data/raw/
+*corpus.jsonl
+*.npy
+external/

@@ -1,0 +1,56 @@
+# qid	server	tool	rel	cap   (copied from the grade contract judgments, 2026-11-09)
+Q01	Google Drive	search	2	C1
+Q01	Google Sheets	listSpreadsheets	1	C1
+Q01	Chroma	search_similar	0	-
+Q01	CFBD API	get-drives	0	-
+Q01	iTerm MCP	read_terminal_output	0	-
+Q02	mcp_weather	get_weather_by_datetime_range	2	C1
+Q02	mcp_weather	get_weather	1	C1
+Q02	mcp_weather	get_current_datetime	1	C1
+Q02	Tinybird	llms-tinybird-docs	0	-
+Q02	Audiense Insights	get-categories	0	-
+Q03	PostgreSQL	query	2	C1
+Q03	Neon	get_database_tables	1	C1
+Q03	Heroku	pg_psql	1	C1
+Q03	ClickHouse	list_tables	0	-
+Q03	Snowflake	list_tables	0	-
+Q03	Snowflake	list_schemas	0	-
+Q04	Tavily search	tavily_news_search	2	C1
+Q04	OpenAI WebSearch MCP	web_search	2	C1
+Q04	Firecrawl	firecrawl_search	2	C1
+Q04	mcp-local-rag	rag_search	1	C1
+Q04	Financial Datasets	get_company_news	1	C1
+Q04	Dynatrace	get_security_problems	0	-
+Q04	Semgrep	security_check	0	-
+Q05	Exa	research_paper_search	2	C1
+Q05	AWS KB Retrieval	retrieve_from_aws_kb	1	C1
+Q05	Exa	company_research	0	-
+Q05	Vectorize	deep-research	0	-
+Q05	Tavily search	tavily_news_search	0	-
+Q05	eSignatures	list_recent_contracts	0	-
+Q06	GitHub	create_issue	2	C1
+Q06	Slack	slack_post_message	2	C2
+Q06	Dynatrace	send_slack_message	1	C2
+Q06	Slack	slack_get_user_profile	1	C2
+Q06	Discord	send-message	0	-
+Q06	Heroku	create_app	0	-
+Q07	Snowflake	read_query	2	C1
+Q07	Google Sheets	add_rows	2	C2
+Q07	Google Sheets	create_spreadsheet	1	C2
+Q07	Google Sheets	share_spreadsheet	0	-
+Q07	Chess.com	get_player_games_by_month	0	-
+Q08	Gmail	search_emails	2	C1
+Q08	Google Calendar	create_event	2	C2
+Q08	Gmail Headless	get_recent_emails	1	C1
+Q08	Apple Calendar	Smart Schedule Management & Availability	1	C2
+Q08	Talk To Figma	read_my_design	0	-
+Q09	ScreenshotOne	render-website-screenshot	2	C1
+Q09	Slack	slack_post_message	2	C2
+Q09	Discord	send_message	2	C2
+Q09	Computer-Use - Remote MacOS Use	remote_macos_get_screen	1	C1
+Q09	HDW LinkedIn	send_linkedin_chat_message	0	-
+Q10	Rememberizer AI	smart_search_internal_knowledge	2	C1
+Q10	Graphlit	Query Contents	2	C1
+Q10	Rememberizer AI	remember_this	0	-
+Q10	NS Travel Information	Ticket Prices	0	-
+Q10	Exa	wikipedia_search_exa	0	-
