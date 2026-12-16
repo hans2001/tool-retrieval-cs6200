@@ -2,7 +2,7 @@
 
 CS6200 Information Retrieval, Northeastern University, Fall 2026. Final project of Chak Sing Ho.
 
-**Start here: [`report.pdf`](report.pdf)** (10 pages with figures; same text as [`REPORT.md`](REPORT.md)). Part 1 (Sections 1–9,
+**Start here: [`report.pdf`](report.pdf)** (12 pages with figures; same text as [`REPORT.md`](REPORT.md)). Part 1 (Sections 1–9,
 about 6 pages) answers the project questions in the order the assignment asks them; Part 2 shows six sample
 requests with narratives and judged tools. Everything the report does not print is in this repository.
 
