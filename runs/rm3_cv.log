@@ -1,0 +1,5 @@
+fold0	Q06,Q17,Q01,Q11,Q10	fb_docs=5 fb_terms=5 lam=0.7	train capR@10=0.550
+fold1	Q07,Q18,Q02,Q12,Q22	fb_docs=5 fb_terms=5 lam=0.7	train capR@10=0.575
+fold2	Q08,Q19,Q03,Q13,Q23	fb_docs=10 fb_terms=20 lam=0.7	train capR@10=0.625
+fold3	Q09,Q20,Q04,Q14,Q24	fb_docs=5 fb_terms=5 lam=0.7	train capR@10=0.550
+fold4	Q16,Q21,Q05,Q15,Q25	fb_docs=3 fb_terms=10 lam=0.7	train capR@10=0.550
