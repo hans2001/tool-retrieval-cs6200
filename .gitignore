@@ -4,5 +4,6 @@ __pycache__/
 data/raw/
 *corpus.jsonl
 *.npy
-external/
+external/*
+!external/DESIGN_more_datasets.md
 heldout/results/perquery.tsv

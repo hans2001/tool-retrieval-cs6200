@@ -27,13 +27,14 @@ requests with narratives and judged tools. Everything the report does not print 
 | What a relevant result is, and how many there are | §3 | see "Which label file is the real one" below |
 | How results should be organized | §4 | `runs/`, `heldout/runs/` |
 | Evaluation metrics and significance testing | §5 | `src/evaluate.py`, `src/significance.py` |
-| Implementation (13 systems, held-out design, who did what) | §6 | `src/`, `heldout/src/`, `heldout/DESIGN.md` |
+| Implementation (13 systems, held-out design) | §6 | `src/`, `heldout/src/`, `heldout/DESIGN.md` |
 | Every system on every metric | §7, Table 1, Figure 1 | `results/appendix_table.md` (also by request type), `results/final_table.txt` |
 | Analysis: tool-side text, LLM rewriting, held-out, concat control | §7.1, §7.2 | `heldout/results/heldout.txt`, `results/concat_control.txt`, `results/name_split.txt` |
-| External check (ToolLens) | §7.3, Figure 4 | `results/toollens.txt`, `results/toollens_analysis.txt` |
+| External check (ToolLens, ToolRet) | §7.3, Figure 4 | `results/toollens.txt`, `results/toollens_analysis.txt`, `results/external_summary.txt`, `external/DESIGN_more_datasets.md` |
 | Requests no tool can serve | §7.4 | `heldout/results/heldout.txt`, `heldout/results/abstain_rrf.txt` |
 | Error analysis | §7.5 | `results/error_analysis.md` |
 | Label quality (second judge, blind human check) | §3 | `results/judge2.txt`, `heldout/results/human_check.txt`, `results/human_sensitivity.txt` |
+| Grade contract milestones and who did what | §9 | |
 | Sample queries, narratives, relevant and non-relevant results | Part 2 (6 requests) | all 75: `results/appendix_examples.md` |
 
 ## Which label file is the real one
@@ -92,6 +93,8 @@ No LLM or API key is needed: the LLM sub-queries are stored in `data/decomp_blin
 **3. ToolLens (§7.3).** Not redistributed. Get the ToolLens data from the COLT repository (github.com/quchangle1/COLT,
 `datasets/ToolLens`), place it under `external/toollens/` as described at the top of `src/toollens.py`, then run
 `python src/toollens.py` and `python src/toollens_analysis.py`.
+
+**4. ToolRet subsets (§7.3).** Not redistributed. Download `mangopy/ToolRet-Queries` and `mangopy/ToolRet-Tools` from Hugging Face into `external/toolret_raw/`, then run `python src/prepare_toolret.py`, `python src/external_eval.py <toolbench|ultratool|reversechain>` and `python src/external_summary.py`. The design and predictions were fixed before any run in `external/DESIGN_more_datasets.md`.
 
 ## Repository layout
 

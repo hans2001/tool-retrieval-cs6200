@@ -1,0 +1,38 @@
+ultratool sample: 300 queries, 1171 tools; needed tools per query [(1, 85), (2, 142), (3, 57), (4, 14), (5, 2)]; multi-tool share 0.72
+request-tool word overlap (needed tools): mean 0.298, median 0.283; tool text words median 36; request words median 36
+sub-queries: 300 requests decomposed, 0 missing -> whole request used
+run               R@10  COMP@10  nDCG@10
+bm25             0.522    0.320    0.373
+dense            0.544    0.367    0.350
+hybrid           0.641    0.450    0.438
+decomp_bm25      0.587    0.420    0.406
+decomp_dense     0.546    0.383    0.397
+decomp_hybrid    0.627    0.480    0.439
+decomp_whole     0.691    0.533    0.530
+
+split vs whole request (paired randomization test, 100k; bootstrap 95% CI of the difference):
+  decomp_bm25    vs bm25    R@10     +0.065  CI [+0.011, +0.118]  W/L 86/62  p 0.0186
+  decomp_bm25    vs bm25    COMP@10  +0.100  CI [+0.037, +0.163]  W/L 63/33  p 0.0029
+  decomp_bm25    vs bm25    nDCG@10  +0.033  CI [-0.009, +0.076]  W/L 128/115  p 0.1307
+  decomp_dense   vs dense   R@10     +0.002  CI [-0.044, +0.049]  W/L 52/58  p 0.9405
+  decomp_dense   vs dense   COMP@10  +0.017  CI [-0.037, +0.070]  W/L 35/30  p 0.6214
+  decomp_dense   vs dense   nDCG@10  +0.047  CI [+0.011, +0.085]  W/L 122/102  p 0.0114
+  decomp_hybrid  vs hybrid  R@10     -0.014  CI [-0.061, +0.034]  W/L 55/66  p 0.5782
+  decomp_hybrid  vs hybrid  COMP@10  +0.030  CI [-0.027, +0.083]  W/L 41/32  p 0.3518
+  decomp_hybrid  vs hybrid  nDCG@10  +0.002  CI [-0.034, +0.037]  W/L 127/117  p 0.9341
+  decomp_hybrid  vs bm25    R@10     +0.105  CI [+0.053, +0.159]  W/L 95/51  p 0.0001
+  decomp_hybrid  vs bm25    COMP@10  +0.160  CI [+0.100, +0.220]  W/L 71/23  p 0.0000
+  decomp_hybrid  vs bm25    nDCG@10  +0.067  CI [+0.027, +0.106]  W/L 144/95  p 0.0012
+  decomp_whole   vs hybrid  R@10     +0.050  CI [+0.016, +0.084]  W/L 53/32  p 0.0045
+  decomp_whole   vs hybrid  COMP@10  +0.083  CI [+0.040, +0.127]  W/L 36/11  p 0.0003
+  decomp_whole   vs hybrid  nDCG@10  +0.092  CI [+0.062, +0.122]  W/L 150/79  p 0.0000
+
+R@10 by number of needed tools (whole request -> split, hybrid; -> split+whole):
+  1 tool(s), n= 85: 0.635 -> 0.694; -> 0.753
+  2 tool(s), n=142: 0.704 -> 0.669; -> 0.722
+  3 tool(s), n= 57: 0.550 -> 0.503; -> 0.585
+  4 tool(s), n= 14: 0.411 -> 0.321; -> 0.464
+  5 tool(s), n=  2: 0.600 -> 0.500; -> 0.500
+
+sub-queries per request: mean 1.84 (needed tools mean 2.02), distribution [(1, 101), (2, 152), (3, 40), (4, 7)]
+overlap: mean 0.298; split gain (decomp_hybrid - hybrid, R@10) vs overlap: Spearman rho -0.271 (p = 0.0000); by overlap tercile (low, mid, high): +0.122 -0.023 -0.153

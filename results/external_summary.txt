@@ -1,0 +1,17 @@
+Split vs whole request across collections (hybrid = RRF(bm25, dense) on the whole request; split = decomp_hybrid;
+split+whole = decomp_whole). Paired randomization test p; W/L = requests better/worse than hybrid.
+collection                n metric   hybrid  split spl+wh  d split     W/L       p d spl+wh     W/L       p overlap  rho(ov,gain)
+MCP dev (ours)           25 capR@10   0.620  0.940  0.840    +0.32    12/1  0.0068    +0.22     7/0  0.0162   0.349  -
+MCP held-out (ours)      40 capR@10   0.558  0.708  0.745   +0.150    14/4  0.0057   +0.187    14/0  0.0001   0.255  -
+ToolLens                300 R@10      0.466  0.359  0.464   -0.107  26/106  0.0000   -0.002   39/43  0.9245   0.272  -0.295 p=0.0000
+ToolRet/toolbench       300 R@10      0.521  0.471  0.549   -0.049   53/80  0.0300   +0.028   49/34  0.1120   0.420  -0.289 p=0.0000
+ToolRet/ultratool       300 R@10      0.641  0.627  0.691   -0.014   55/66  0.5782   +0.050   53/32  0.0045   0.298  -0.271 p=0.0000
+ToolRet/reversechain    200 R@10      0.438  0.404  0.480   -0.033   46/66  0.1473   +0.043   47/27  0.0110   0.298  -0.186 p=0.0085
+
+Predictions fixed in external/DESIGN_more_datasets.md before running (P1: overlap >= 0.272 -> split hurts):
+  ToolRet/toolbench      P1 predicted hurt: observed d split -0.049 (p 0.0300) -> HELD (supported, p<0.05); d split+whole +0.028 (p 0.1120); P2 rho<0: HELD (rho -0.289 p=0.0000)
+  ToolRet/ultratool      P1 predicted hurt: observed d split -0.014 (p 0.5782) -> HELD; d split+whole +0.050 (p 0.0045); P2 rho<0: HELD (rho -0.271 p=0.0000)
+  ToolRet/reversechain   P1 predicted hurt: observed d split -0.033 (p 0.1473) -> HELD; d split+whole +0.043 (p 0.0110); P2 rho<0: HELD (rho -0.186 p=0.0085)
+  P1 held on 3/3 new datasets. Bonferroni threshold for 3 datasets x 2 primary tests: 0.0083.
+  Check on known sets: MCP dev (ours) overlap 0.349, d split +0.32 -> P1 would MISCLASSIFY it.
+  Check on known sets: MCP held-out (ours) overlap 0.255, d split +0.150 -> P1 would classify it correctly.
